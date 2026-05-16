@@ -2,8 +2,36 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Client_My_Messenger"
+             xmlns:converters="clr-namespace:Client_My_Messenger.Converters"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Тема по умолчанию (будет заменена в коде при необходимости) -->
+                <ResourceDictionary Source="Themes/LightTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Стандартные конвертеры -->
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+            <!-- Пользовательские конвертеры -->
+            <converters:CanDeleteConverter x:Key="CanDeleteConverter" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <converters:IsOwnMessageConverter x:Key="IsOwnMessageConverter" />
+            <converters:ReadStatusConverter x:Key="ReadStatusConverter" />
+            <converters:ReadStatusColorConverter x:Key="ReadStatusColorConverter" />
+            <converters:UnreadToVisibilityConverter x:Key="UnreadToVisibilityConverter" />
+            <converters:SearchTypeToIconConverter x:Key="SearchTypeToIconConverter" />
+            <converters:SearchTypeToColorConverter x:Key="SearchTypeToColorConverter" />
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+            <converters:SimilarityToProgressConverter x:Key="SimilarityToProgressConverter" />
+            <converters:FileDownloadStateConverter x:Key="FileDownloadStateConverter" />
+            <converters:FileToImageVisibilityConverter x:Key="FileToImageVisibilityConverter"/>
+            <converters:NotNullConverter x:Key="NotNullConverter"/>
+            <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+            <converters:AvatarImageConverter x:Key="AvatarImageConverter"/>
+            <converters:DepthToMarginConverter x:Key="DepthToMarginConverter"/>
+            <converters:ChatTypeColorConverter x:Key="ChatTypeColorConverter"/>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

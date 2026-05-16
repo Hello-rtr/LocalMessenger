@@ -19,35 +19,29 @@ namespace Client_My_Messenger.Dialogs
     /// </summary>
     public partial class CreateChatDialog : Window
     {
+
         public string ChatName { get; private set; }
         public int ChatTypeId { get; private set; }
-
-        public CreateChatDialog()
-        {
-            InitializeComponent();
-        }
+        public string ChatDescription { get; private set; }
 
         private void CreateButton_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(ChatNameTextBox.Text))
             {
-                MessageBox.Show("Введите название чата");
+                MessageBox.Show("Введите название чата", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-
-            ChatName = ChatNameTextBox.Text;
+            ChatName = ChatNameTextBox.Text.Trim();
+            ChatDescription = DescriptionTextBox.Text.Trim();
             var selectedItem = ChatTypeComboBox.SelectedItem as ComboBoxItem;
-            if (selectedItem != null && int.TryParse(selectedItem.Tag.ToString(), out int typeId))
-            {
-                ChatTypeId = typeId;
-            }
-            else
-            {
-                ChatTypeId = 1; // Групповой чат по умолчанию
-            }
-
+            ChatTypeId = selectedItem != null && int.TryParse(selectedItem.Tag.ToString(), out int id) ? id : 1;
             DialogResult = true;
             Close();
+        }
+
+        public CreateChatDialog()
+        {
+            InitializeComponent();
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)

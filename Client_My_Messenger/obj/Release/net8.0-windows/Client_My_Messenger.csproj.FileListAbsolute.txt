@@ -22,3 +22,193 @@ C:\Users\hello\OneDrive\Рабочий стол\курсовой\проект\Cl
 C:\Users\hello\OneDrive\Рабочий стол\курсовой\проект\Client_My_Messenger\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
 C:\Users\hello\OneDrive\Рабочий стол\курсовой\проект\Client_My_Messenger\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
 C:\Users\hello\OneDrive\Рабочий стол\курсовой\проект\Client_My_Messenger\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+D:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+E:\курсач\Client_My_Messenger_save_stabil_version\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+E:\курсач\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+E:\курсач\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+E:\курсач\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+E:\курсач\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+E:\курсач\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_Content.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+E:\курсач\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_Content.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+C:\Users\hello\OneDrive\Рабочий стол\Насилие\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_Content.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+D:\Курсовая обновленная версия\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.exe
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.deps.json
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.runtimeconfig.json
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\bin\Release\net8.0-windows\Client_My_Messenger.pdb
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatDialog.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Dialogs\CreateChatFromSearchDialog.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_Content.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\GeneratedInternalTypeHelper.g.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.cache
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger_MarkupCompile.lref
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\App.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\MainWindow.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\AutorizationPage.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Pages\ChatsPage.baml
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.g.resources
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfoInputs.cache
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.AssemblyInfo.cs
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.csproj.CoreCompileInputs.cache
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.sourcelink.json
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\refint\Client_My_Messenger.dll
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.pdb
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\Client_My_Messenger.genruntimeconfig.cache
+C:\Users\hello\OneDrive\Рабочий стол\Диплом_Изменение_Курсовой\Клиент\Client_My_Messenger\obj\Release\net8.0-windows\ref\Client_My_Messenger.dll

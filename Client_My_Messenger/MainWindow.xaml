@@ -5,14 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Client_My_Messenger"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Connecting" Height="450" Width="800"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
     <Grid>
         <!-- Основной контейнер -->
         <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Margin="0,0,0,30"/>
 
         <!-- Панель статуса внизу -->
-        <Border BorderBrush="LightGray" BorderThickness="0,1,0,0" 
-                Background="#FFF0F0F0" Height="30" VerticalAlignment="Bottom">
+        <Border BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,1,0,0" 
+                Background="{DynamicResource SidePanelBackgroundBrush}" Height="30" VerticalAlignment="Bottom">
             <Grid>
                 <Button x:Name="ReconnectButton" 
                         Content="↻ Переподключиться" 

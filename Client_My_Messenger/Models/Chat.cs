@@ -8,6 +8,7 @@ namespace Client_My_Messenger.Models
 {
     public class Chat
     {
+        public string Type => "chat";   // это уберёт все ошибки привязки
         public int Id { get; set; }
         public string Name { get; set; } = null!;
         public int ChatTypeId { get; set; }
@@ -16,5 +17,6 @@ namespace Client_My_Messenger.Models
         // Новые поля из API
         public bool? IsJoined { get; set; }
         public int? UnreadCount { get; set; }
+        public string? Description { get; set; }
     }
 }

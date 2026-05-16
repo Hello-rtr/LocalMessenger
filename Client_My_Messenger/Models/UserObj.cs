@@ -16,9 +16,8 @@ namespace Client_My_Messenger.Models
         public string FullName { get; set; } = null!;
         public DateOnly CreateDate { get; set; }
         public DateTime? DateOfLastActivity { get; set; }
-        public string? UrlAvatar { get; set; }
-        public int? StatusId { get; set; }
-        public string? Status { get; set; }
+        public int? AvatarImageId { get; set; }      // вместо UrlAvatar
+        public bool Status { get; set; }              // вместо StatusId/Status строки
         public bool? IsOnline { get; set; }
         public DateTime? LastSeen { get; set; }
     }

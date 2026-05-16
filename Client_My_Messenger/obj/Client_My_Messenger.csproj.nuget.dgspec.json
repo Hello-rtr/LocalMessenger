@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\hello\\OneDrive\\Рабочий стол\\курсовой\\проект\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Client_My_Messenger.csproj": {}
+    "C:\\Users\\hello\\OneDrive\\Рабочий стол\\Диплом_Изменение_Курсовой\\Клиент\\Client_My_Messenger\\Client_My_Messenger.csproj": {}
   },
   "projects": {
-    "C:\\Users\\hello\\OneDrive\\Рабочий стол\\курсовой\\проект\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Client_My_Messenger.csproj": {
+    "C:\\Users\\hello\\OneDrive\\Рабочий стол\\Диплом_Изменение_Курсовой\\Клиент\\Client_My_Messenger\\Client_My_Messenger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\курсовой\\проект\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Client_My_Messenger.csproj",
+        "projectUniqueName": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\Диплом_Изменение_Курсовой\\Клиент\\Client_My_Messenger\\Client_My_Messenger.csproj",
         "projectName": "Client_My_Messenger",
-        "projectPath": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\курсовой\\проект\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Client_My_Messenger.csproj",
+        "projectPath": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\Диплом_Изменение_Курсовой\\Клиент\\Client_My_Messenger\\Client_My_Messenger.csproj",
         "packagesPath": "C:\\Users\\hello\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\курсовой\\проект\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\obj\\",
+        "outputPath": "C:\\Users\\hello\\OneDrive\\Рабочий стол\\Диплом_Изменение_Курсовой\\Клиент\\Client_My_Messenger\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -69,7 +69,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.307/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.314/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

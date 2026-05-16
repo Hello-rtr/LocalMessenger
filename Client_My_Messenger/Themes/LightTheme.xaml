@@ -1,0 +1,55 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Основные цвета -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#FFF0F8FF"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="#FF000000"/>
+    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#FFE0E0E0"/>
+    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#FF2196F3"/>
+    <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TextBoxBackgroundBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TextBoxBorderBrush" Color="#FFD0D0D0"/>
+    <SolidColorBrush x:Key="ListBoxBackgroundBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ListBoxItemHoverBrush" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF2196F3"/>
+    <SolidColorBrush x:Key="MessageOwnBackgroundBrush" Color="#FFE3F2FD"/>
+    <SolidColorBrush x:Key="MessageOtherBackgroundBrush" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="MessageDeletedBackgroundBrush" Color="#FFE0E0E0"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="#FFCC0000"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#FF4CAF50"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFFF9800"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="#FF2196F3"/>
+    <SolidColorBrush x:Key="SeparatorBrush" Color="#FFE0E0E0"/>
+    <SolidColorBrush x:Key="SidePanelBackgroundBrush" Color="#FFF5F5F5"/>
+    <SolidColorBrush x:Key="ChatHeaderBackgroundBrush" Color="#FFE3F2FD"/>
+    <SolidColorBrush x:Key="RightPanelBackgroundBrush" Color="#FFF9F9F9"/>
+    <SolidColorBrush x:Key="PendingFileBackgroundBrush" Color="#FFF0F0F0"/>
+
+    <!-- Глобальные стили -->
+    <Style TargetType="ListBox">
+        <Setter Property="Background" Value="{DynamicResource ListBoxBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+    </Style>
+    <Style TargetType="ListView">
+        <Setter Property="Background" Value="{DynamicResource ListBoxBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+    </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource TextBoxBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource TextBoxBorderBrush}"/>
+    </Style>
+    <Style TargetType="PasswordBox">
+        <Setter Property="Background" Value="{DynamicResource TextBoxBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource TextBoxBorderBrush}"/>
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ButtonBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    </Style>
+    <Style TargetType="Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    </Style>
+</ResourceDictionary>

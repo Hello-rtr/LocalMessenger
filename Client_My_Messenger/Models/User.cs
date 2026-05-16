@@ -17,8 +17,11 @@ namespace Client_My_Messenger.Models
         public string FullName => $"{Name} {Surname}";
         public DateOnly CreateDate { get; set; }
         public DateTime? DateOfLastActivity { get; set; }
-        public string? UrlAvatar { get; set; }
-        public int? StatusId { get; set; }
+        public int? AvatarImageId { get; set; }
+        public bool Status { get; set; }   // true = online
+        public bool Actived { get; set; } = true;
+        public int RoleId { get; set; }
+        public string? RoleName { get; set; }
         public bool? IsOnline { get; set; }
         public DateTime? LastSeen { get; set; }
     }

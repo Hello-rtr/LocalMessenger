@@ -1,0 +1,75 @@
+﻿<Window x:Class="Client_My_Messenger.Dialogs.UserDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:Client_My_Messenger.Converters"
+        Title="Редактирование пользователя" Height="550" Width="750"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Window.Resources>
+        <converters:AvatarImageConverter x:Key="AvatarImageConverter"/>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Левая половина: редактирование -->
+        <StackPanel Grid.Column="0" Grid.RowSpan="2" Margin="0,0,10,0">
+            <!-- Аватар -->
+            <Border Width="80" Height="80" CornerRadius="40" Background="{DynamicResource SecondaryBackgroundBrush}" Margin="0,0,0,10">
+                <Image x:Name="AvatarImage" Stretch="UniformToFill"/>
+            </Border>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="Загрузить аватар" Click="UploadAvatar_Click" Margin="0,0,5,0"/>
+                <Button Content="Сбросить аватар" Click="ResetAvatar_Click"/>
+            </StackPanel>
+
+            <Label>Логин</Label>
+            <TextBox x:Name="LoginBox" Margin="0,2,0,5"/>
+            <Label>Пароль</Label>
+            <TextBox x:Name="PasswordBox" Margin="0,2,0,5"/>
+            <Label>Имя</Label>
+            <TextBox x:Name="NameBox" Margin="0,2,0,5"/>
+            <Label>Фамилия</Label>
+            <TextBox x:Name="SurnameBox" Margin="0,2,0,5"/>
+            <Label>Отчество</Label>
+            <TextBox x:Name="SecondSurnameBox" Margin="0,2,0,5"/>
+            <Label>Роль</Label>
+            <ComboBox x:Name="RoleCombo" Margin="0,2,0,5"/>
+            <CheckBox x:Name="ActivedCheckBox" Content="Активен (может входить в систему)" Margin="0,10,0,5"/>
+            <Button Content="Сохранить изменения" Click="Save_Click" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <!-- Правая половина: чаты -->
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <TextBlock Text="Чаты пользователя:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ListView ItemsSource="{Binding UserChats}" MaxHeight="300" x:Name="ChatsListView">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Чат" DisplayMemberBinding="{Binding ChatName}" Width="100"/>
+                        <GridViewColumn Header="Тип" DisplayMemberBinding="{Binding ChatTypeName}" Width="80"/>
+                        <GridViewColumn Header="Роль" DisplayMemberBinding="{Binding Role}" Width="80"/>
+                        <GridViewColumn Header="Вступил" DisplayMemberBinding="{Binding DateOfEntry, StringFormat='dd.MM.yyyy'}" Width="80"/>
+                        <GridViewColumn Header="Действие" Width="80">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Исключить" Click="KickFromChat_Click" 
+                                            Tag="{Binding}" Foreground="{DynamicResource ErrorBrush}" Background="Transparent"
+                                            BorderThickness="0" Cursor="Hand"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </StackPanel>
+    </Grid>
+</Window>

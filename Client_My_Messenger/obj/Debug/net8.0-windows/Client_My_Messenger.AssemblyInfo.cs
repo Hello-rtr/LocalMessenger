@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Client_My_Messenger")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3fa3c18cad0d757f722e72b9f47c7bed9f6dc225")]
 [assembly: System.Reflection.AssemblyProductAttribute("Client_My_Messenger")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Client_My_Messenger")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

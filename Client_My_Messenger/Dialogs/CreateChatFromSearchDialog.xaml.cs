@@ -2,6 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Client_My_Messenger.Dialogs
 {
@@ -18,21 +19,13 @@ namespace Client_My_Messenger.Dialogs
         public string TargetUserName
         {
             get => _targetUserName;
-            set
-            {
-                _targetUserName = value;
-                OnPropertyChanged();
-            }
+            set { _targetUserName = value; OnPropertyChanged(); }
         }
 
         public string TargetUserLogin
         {
             get => _targetUserLogin;
-            set
-            {
-                _targetUserLogin = value;
-                OnPropertyChanged();
-            }
+            set { _targetUserLogin = value; OnPropertyChanged(); }
         }
 
         public int TargetUserId
@@ -75,6 +68,9 @@ namespace Client_My_Messenger.Dialogs
 
             // Устанавливаем начальное название чата
             ChatName = $"Чат с {targetUserName}";
+
+            // Явно обновляем состояние команды (на случай, если привязка не успела)
+            CommandManager.InvalidateRequerySuggested();
         }
 
         private void CreateButton_Click(object sender, RoutedEventArgs e)
@@ -88,13 +84,9 @@ namespace Client_My_Messenger.Dialogs
 
             var selectedItem = ChatTypeComboBox.SelectedItem as ComboBoxItem;
             if (selectedItem != null && int.TryParse(selectedItem.Tag.ToString(), out int typeId))
-            {
                 SelectedChatTypeId = typeId;
-            }
             else
-            {
                 SelectedChatTypeId = 2; // Приватный по умолчанию
-            }
 
             DialogResult = true;
             Close();

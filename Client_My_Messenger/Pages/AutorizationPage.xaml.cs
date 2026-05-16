@@ -53,7 +53,7 @@ namespace Client_My_Messenger.Pages
             {
                 Title = "Регистрация";
                 ActionButton.Content = "Зарегистрироваться";
-                ModeToggleButton.Content = "Уже есть аккаунт? Войти";
+                //ModeToggleButton.Content = "Уже есть аккаунт? Войти";
 
                 NamePanel.Visibility = Visibility.Visible;
                 SurnamePanel.Visibility = Visibility.Visible;
@@ -69,7 +69,7 @@ namespace Client_My_Messenger.Pages
             {
                 Title = "Авторизация";
                 ActionButton.Content = "Войти";
-                ModeToggleButton.Content = "Нет аккаунта? Зарегистрироваться";
+                //ModeToggleButton.Content = "Нет аккаунта? Зарегистрироваться";
 
                 NamePanel.Visibility = Visibility.Collapsed;
                 SurnamePanel.Visibility = Visibility.Collapsed;
@@ -131,7 +131,7 @@ namespace Client_My_Messenger.Pages
 
                 // Получаем ответ от сервера
                 var response = await GlobalMetods.ReceiveJsonAsync(ws, cts);
-
+                
                 if (response != null)
                 {
                     await ProcessAuthResponse(response);
@@ -342,7 +342,7 @@ namespace Client_My_Messenger.Pages
 
             // Отключаем кнопку во время выполнения запроса
             ActionButton.IsEnabled = false;
-            ModeToggleButton.IsEnabled = false;
+            //ModeToggleButton.IsEnabled = false;
 
             // Запускаем асинхронную обработку
             Task.Run(async () =>
@@ -353,7 +353,7 @@ namespace Client_My_Messenger.Pages
                 Dispatcher.Invoke(() =>
                 {
                     ActionButton.IsEnabled = true;
-                    ModeToggleButton.IsEnabled = true;
+                    //ModeToggleButton.IsEnabled = true;
                 });
             });
         }

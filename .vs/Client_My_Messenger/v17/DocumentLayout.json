@@ -1,69 +1,257 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\",
+  "WorkspaceRootPath": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\pages\\chatspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\chatspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\pages\\autorizationpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\rolehierarchywindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\rolehierarchywindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\pages\\autorizationpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\autorizationpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\pages\\chatspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\chatspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\themes\\darktheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\themes\\darktheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\themes\\lighttheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\themes\\lighttheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\adminpanelwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\adminpanelwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createchatdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createchatdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\models\\searchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createroledialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createroledialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createuserdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createuserdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\forwardmessagedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\forwardmessagedialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\settingswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\userdetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\userdetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\pages\\autorizationpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\autorizationpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\pages\\chatspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\chatspage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\settingswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\appsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\inversebooleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\inversebooleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\candeleteconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\candeleteconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\chattypecolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\chattypecolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\messageuserinchat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\messageuserinchat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\globalsearchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\globalsearchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\searchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\searchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\pages\\chatspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\pages\\chatspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\adminpanelwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\adminpanelwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\userdetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\userdetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createchatfromsearchdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createchatdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createchatdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\helpers\\avatarcache.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\helpers\\avatarcache.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\chatparticipantviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\chatparticipantviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\adminchatviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\adminchatviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\adminuserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\adminuserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\rolehierarchywindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\rolehierarchywindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\depthtomarginconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\depthtomarginconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createroledialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createroledialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\rolenode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\rolenode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\avatarimageconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\avatarimageconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\createuserdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\createuserdialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\dialogs\\forwardmessagedialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\dialogs\\forwardmessagedialog.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\notnullconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\notnullconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\filetoimagevisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\filetoimagevisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\fileattachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\fileattachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\filedownloadstateconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\filedownloadstateconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\nulltobooleanconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\nulltobooleanconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\fileinform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\fileinform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\uploadresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\uploadresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\nulltovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\nulltovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\messageobj.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\messageobj.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\models\\userobj.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\userobj.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\client_my_messenger.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\client_my_messenger.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\joinstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\joinstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\hello\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\searchconverters.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\searchconverters.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\searchconverters.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\models\\globalsearchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\models\\globalsearchresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\readstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\readstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\readstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\joinstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\joinstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\joinstatusconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\readstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\readstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\readstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\unreadtovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\unreadtovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\unreadtovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\booleantovisibilityconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\datetimeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0434\u0438\u043F\u043B\u043E\u043C_\u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043A\u043B\u0438\u0435\u043D\u0442\\client_my_messenger\\converters\\datetimeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\datetimeconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|c:\\users\\hello\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\client_my_messenger_2\\client_my_messenger_save_stabil_version_1\\client_my_messenger_save_stabil_version\\client_my_messenger\\converters\\joinstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3ABEA781-CD6A-4ADD-932B-C2BD44969F96}|Client_My_Messenger\\Client_My_Messenger.csproj|solutionrelative:client_my_messenger\\converters\\joinstatuscolorconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -73,7 +261,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -88,38 +276,16 @@
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AutorizationPage.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
-              "ViewState": "AgIAAKsAAAAAAAAAAAAAAL0AAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T03:28:45.88Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CreateChatFromSearchDialog.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T02:53:25.091Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "CreateChatFromSearchDialog.xaml",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
               "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-01-20T02:53:05.115Z",
@@ -127,60 +293,84 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "SearchResult.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Models\\SearchResult.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\SearchResult.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Models\\SearchResult.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Models\\SearchResult.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T01:43:19.009Z",
+              "DocumentIndex": 6,
+              "Title": "CreateChatDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-27T04:27:25.491Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "JoinStatusConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T20:12:33.496Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "JoinStatusColorConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T20:12:30.92Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ReadStatusConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-19T20:12:28.003Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "AdminPanelWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-12T04:36:37.508Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LightTheme.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Themes\\LightTheme.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Themes\\LightTheme.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Themes\\LightTheme.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Themes\\LightTheme.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-16T01:04:01.555Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DarkTheme.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Themes\\DarkTheme.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Themes\\DarkTheme.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Themes\\DarkTheme.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Themes\\DarkTheme.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-16T01:04:25.743Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AutorizationPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Pages\\AutorizationPage.xaml.cs",
+              "ViewState": "AgIAAEIBAAAAAAAAAAAQwGMBAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T03:28:45.88Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RoleHierarchyWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-15T18:13:13.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "ChatsPage.xaml",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\ChatsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\ChatsPage.xaml",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Pages\\ChatsPage.xaml",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\ChatsPage.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\ChatsPage.xaml",
               "RelativeToolTip": "Client_My_Messenger\\Pages\\ChatsPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-01-19T19:38:03.674Z",
@@ -188,24 +378,602 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
+              "Title": "CreateRoleDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-15T18:14:35.54Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CreateUserDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-12T04:47:37.656Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ForwardMessageDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-15T11:48:59.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SettingsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\SettingsWindow.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\SettingsWindow.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\SettingsWindow.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\SettingsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-11T14:23:46.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserDetailsWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-12T04:48:18.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AutorizationPage.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\AutorizationPage.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Pages\\AutorizationPage.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\AutorizationPage.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\Pages\\AutorizationPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-23T04:31:33.1Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "ChatsPage.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
               "RelativeToolTip": "Client_My_Messenger\\Pages\\ChatsPage.xaml.cs",
-              "ViewState": "AgIAAJEAAAAAAAAAAAAqwLcAAAAoAAAAAAAAAA==",
+              "ViewState": "AgIAABYEAAAAAAAAAAApwDMEAABLAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-19T19:38:43.156Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\MainWindow.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-21T21:06:04.571Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SettingsWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\SettingsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\SettingsWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\SettingsWindow.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\SettingsWindow.xaml.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAAALsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T14:24:25.381Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\App.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\App.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T01:05:54.228Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AppSettings.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AppSettings.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\AppSettings.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AppSettings.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\AppSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T14:22:56.646Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\App.xaml",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\App.xaml",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\App.xaml",
+              "RelativeToolTip": "Client_My_Messenger\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-27T17:55:57.367Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CanDeleteConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\CanDeleteConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\CanDeleteConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\CanDeleteConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\CanDeleteConverter.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAABYAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T20:18:46.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "InverseBooleanToVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\InverseBooleanToVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\InverseBooleanToVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\InverseBooleanToVisibilityConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\InverseBooleanToVisibilityConverter.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABMAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T13:16:11.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "UserDetailsWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\UserDetailsWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T04:48:31.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Chat.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\Chat.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\Chat.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\Chat.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\Chat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T17:57:11.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ChatTypeColorConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ChatTypeColorConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\ChatTypeColorConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ChatTypeColorConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\ChatTypeColorConverter.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T19:56:20.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "MessageUserInChat.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\MessageUserInChat.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\MessageUserInChat.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\MessageUserInChat.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\MessageUserInChat.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEcAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T15:18:35.6Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "CreateChatFromSearchDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateChatFromSearchDialog.xaml.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T02:53:25.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "SearchResult.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\SearchResult.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\SearchResult.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\SearchResult.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\SearchResult.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAAAoAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T01:43:19.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "GlobalSearchResult.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\GlobalSearchResult.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\GlobalSearchResult.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\GlobalSearchResult.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\GlobalSearchResult.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAABAAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T01:44:16.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "AdminPanelWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\AdminPanelWindow.xaml.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAApwFIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T04:46:29.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "CreateChatDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateChatDialog.xaml.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-27T04:34:01.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AvatarCache.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Helpers\\AvatarCache.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Helpers\\AvatarCache.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Helpers\\AvatarCache.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Helpers\\AvatarCache.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAAFIAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T15:48:50.532Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ChatParticipantViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\ChatParticipantViewModel.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\ChatParticipantViewModel.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\ChatParticipantViewModel.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\ChatParticipantViewModel.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAApwDAAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T05:58:33.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "AdminChatViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AdminChatViewModel.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\AdminChatViewModel.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AdminChatViewModel.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\AdminChatViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T04:46:03.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AdminUserViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AdminUserViewModel.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\AdminUserViewModel.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\AdminUserViewModel.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\AdminUserViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAgwBgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T04:45:36.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\User.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T15:15:05.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RoleHierarchyWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\RoleHierarchyWindow.xaml.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAApwD8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T18:14:07.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "RoleNode.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\RoleNode.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\RoleNode.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\RoleNode.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\RoleNode.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T18:12:19.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "DepthToMarginConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\DepthToMarginConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\DepthToMarginConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\DepthToMarginConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\DepthToMarginConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T18:13:31.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "CreateRoleDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateRoleDialog.xaml.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAgwF0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T18:14:56.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "CreateUserDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\CreateUserDialog.xaml.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAGsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T04:47:51.76Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "AvatarImageConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\AvatarImageConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\AvatarImageConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\AvatarImageConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\AvatarImageConverter.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAgwDgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T15:59:58.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "ForwardMessageDialog.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Dialogs\\ForwardMessageDialog.xaml.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T11:49:30.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "NotNullConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NotNullConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\NotNullConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NotNullConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\NotNullConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T11:51:09.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "FileToImageVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\FileToImageVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\FileToImageVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\FileToImageVisibilityConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\FileToImageVisibilityConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T18:28:00.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "FileAttachment.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\FileAttachment.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\FileAttachment.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\FileAttachment.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\FileAttachment.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAgwBYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T17:54:28.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "FileDownloadStateConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\FileDownloadStateConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\FileDownloadStateConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\FileDownloadStateConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\FileDownloadStateConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T14:31:38.654Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "JoinStatusColorConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\JoinStatusColorConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T20:12:30.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "UploadResponse.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\UploadResponse.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\UploadResponse.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\UploadResponse.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\UploadResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T18:01:23.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "FileInform.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\FileInform.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\FileInform.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\FileInform.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\FileInform.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T18:04:27.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "NullToBooleanConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NullToBooleanConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\NullToBooleanConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NullToBooleanConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\NullToBooleanConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T19:16:46.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "NullToVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NullToVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\NullToVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\NullToVisibilityConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\NullToVisibilityConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T17:55:33.609Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "UserObj.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\UserObj.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\UserObj.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\UserObj.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\UserObj.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T15:16:10.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "MessageObj.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\MessageObj.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\MessageObj.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Models\\MessageObj.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Models\\MessageObj.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T15:16:26.361Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ReadStatusConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\ReadStatusConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T20:12:28.003Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Client_My_Messenger",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Client_My_Messenger.csproj",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Client_My_Messenger.csproj",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Client_My_Messenger.csproj",
+              "RelativeToolTip": "Client_My_Messenger\\Client_My_Messenger.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-30T05:51:30.536Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "JoinStatusConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
+              "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
+              "RelativeToolTip": "Client_My_Messenger\\Converters\\JoinStatusConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T20:12:33.496Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
               "Title": "DateTimeConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\DateTimeConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\DateTimeConverter.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\DateTimeConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\DateTimeConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\DateTimeConverter.cs",
               "RelativeToolTip": "Client_My_Messenger\\Converters\\DateTimeConverter.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -213,50 +981,34 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "GlobalSearchResult.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Models\\GlobalSearchResult.cs",
-              "RelativeDocumentMoniker": "Client_My_Messenger\\Models\\GlobalSearchResult.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Models\\GlobalSearchResult.cs",
-              "RelativeToolTip": "Client_My_Messenger\\Models\\GlobalSearchResult.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T01:44:16.949Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 55,
               "Title": "XamlReader.cs",
               "DocumentMoniker": "C:\\Users\\hello\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs",
-              "ToolTip": "C:\\Users\\hello\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "ViewState": "AgIAAOkBAAAAAAAAAAAgwP4BAAACAAAAAQAAAA==",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\hello\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\5917cbb70f9b28a245decce13428c9b8b0242b7bced3975c23780bdc4e8c9caa\\XamlReader.cs",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T02:32:42.729Z",
-              "EditorCaption": " [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]"
+              "WhenOpened": "2026-01-20T02:32:42.729Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 56,
               "Title": "SearchConverters.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\SearchConverters.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\SearchConverters.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\SearchConverters.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\SearchConverters.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\SearchConverters.cs",
               "RelativeToolTip": "Client_My_Messenger\\Converters\\SearchConverters.cs",
               "ViewState": "AgIAABoAAAAAAAAAAAAwwE8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-20T02:09:28.774Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-20T02:09:28.774Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 61,
               "Title": "BooleanToVisibilityConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
               "RelativeToolTip": "Client_My_Messenger\\Converters\\BooleanToVisibilityConverter.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -264,11 +1016,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 60,
               "Title": "UnreadToVisibilityConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
               "RelativeToolTip": "Client_My_Messenger\\Converters\\UnreadToVisibilityConverter.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -276,11 +1028,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 59,
               "Title": "ReadStatusColorConverter.cs",
-              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
+              "DocumentMoniker": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
               "RelativeDocumentMoniker": "Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
-              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u043F\u0440\u043E\u0435\u043A\u0442\\Client_My_Messenger_2\\Client_My_Messenger_save_stabil_version_1\\Client_My_Messenger_save_stabil_version\\Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
+              "ToolTip": "C:\\Users\\hello\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\\u0414\u0438\u043F\u043B\u043E\u043C_\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435_\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439\\\u041A\u043B\u0438\u0435\u043D\u0442\\Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
               "RelativeToolTip": "Client_My_Messenger\\Converters\\ReadStatusColorConverter.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

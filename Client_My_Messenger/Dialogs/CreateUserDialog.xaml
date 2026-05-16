@@ -1,0 +1,53 @@
+﻿<Window x:Class="Client_My_Messenger.Dialogs.CreateUserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый пользователь" Height="480" Width="450"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Логин *" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBox x:Name="LoginBox" Grid.Row="1" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="2" Text="Пароль *" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBox x:Name="PasswordBox" Grid.Row="3" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="4" Text="Имя *" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBox x:Name="NameBox" Grid.Row="5" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="6" Text="Фамилия" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBox x:Name="SurnameBox" Grid.Row="7" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="8" Text="Отчество" FontWeight="Bold" Margin="0,0,0,3"/>
+            <TextBox x:Name="SecondSurnameBox" Grid.Row="9" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="10" Text="Роль" FontWeight="Bold" Margin="0,0,0,3"/>
+            <ComboBox x:Name="RoleCombo" Grid.Row="11" Margin="0,0,0,15" SelectedIndex="0">
+                <ComboBoxItem Tag="1">Администратор</ComboBoxItem>
+                <ComboBoxItem Tag="3">Пользователь</ComboBoxItem>
+            </ComboBox>
+
+            <StackPanel Grid.Row="12" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Создать" Width="90" Margin="0,0,10,0" Click="Create_Click" IsDefault="True"/>
+                <Button Content="Отмена" Width="90" Click="Cancel_Click" IsCancel="True"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

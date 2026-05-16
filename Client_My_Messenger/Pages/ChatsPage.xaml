@@ -4,71 +4,53 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Client_My_Messenger.Pages"
-      xmlns:converters ="clr-namespace:Client_My_Messenger.Converters"
+      xmlns:converters="clr-namespace:Client_My_Messenger.Converters"
       mc:Ignorable="d" 
       Title="Chats"
-      Background="White">
+      Background="{DynamicResource BackgroundBrush}">
 
     <Page.Resources>
-        <!-- Конвертеры -->
+        <!-- Основные конвертеры -->
+        <converters:CanDeleteConverter x:Key="CanDeleteConverter"/>
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
         <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
         <converters:IsOwnMessageConverter x:Key="IsOwnMessageConverter"/>
         <converters:ReadStatusConverter x:Key="ReadStatusConverter"/>
         <converters:ReadStatusColorConverter x:Key="ReadStatusColorConverter"/>
         <converters:UnreadToVisibilityConverter x:Key="UnreadToVisibilityConverter"/>
-
-        <!-- Новые конвертеры для поиска -->
         <converters:SearchTypeToIconConverter x:Key="SearchTypeToIconConverter"/>
         <converters:SearchTypeToColorConverter x:Key="SearchTypeToColorConverter"/>
         <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
         <converters:SimilarityToProgressConverter x:Key="SimilarityToProgressConverter"/>
+        <converters:FileDownloadStateConverter x:Key="FileDownloadStateConverter"/>
+        <converters:FileToImageVisibilityConverter x:Key="FileToImageVisibilityConverter"/>
 
-        <!-- Шаблон для чата с уведомлением -->
+        <!-- Шаблон чата в списке -->
         <DataTemplate x:Key="ChatTemplate">
-            <Border Background="Transparent" Padding="5">
+            <Border Background="{Binding Converter={StaticResource ChatTypeColorConverter}}" Padding="5" Margin="2" CornerRadius="6">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
                     <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                        <TextBlock Text="{Binding Name}" 
-                                   FontWeight="Bold"
-                                   TextWrapping="Wrap"/>
-                        <TextBlock Text="{Binding ChatType.Name}"
-                                   FontSize="11"
-                                   Foreground="Gray"/>
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Description}" FontSize="10" Foreground="{DynamicResource BorderBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding ChatType.Name}" FontSize="11" Foreground="{DynamicResource BorderBrush}"/>
                         <TextBlock Text="{Binding UnreadCount, StringFormat='Вам новое сообщение'}"
-                                   FontSize="11"
-                                   Foreground="Fuchsia"
+                                   FontSize="11" Foreground="Fuchsia"
                                    Visibility="{Binding UnreadCount, Converter={StaticResource UnreadToVisibilityConverter}}"/>
                     </StackPanel>
-
-                    <!-- Индикатор новых сообщений -->
-                    <Border Grid.Column="1" 
-                            Width="8" 
-                            Height="8" 
-                            CornerRadius="4"
-                            Background="#FF2196F3"
+                    <Border Grid.Column="1" Width="8" Height="8" CornerRadius="4"
+                            Background="{DynamicResource AccentBrush}"
                             Visibility="{Binding UnreadCount, Converter={StaticResource UnreadToVisibilityConverter}}"
-                            VerticalAlignment="Top"
-                            HorizontalAlignment="Right">
-                        <Border.Resources>
-                            <Style TargetType="Border">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding UnreadCount}" Value="0">
-                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Resources>
-                    </Border>
+                            VerticalAlignment="Top" HorizontalAlignment="Right"/>
                 </Grid>
             </Border>
         </DataTemplate>
 
-        <!-- Шаблон для результатов поиска -->
+        <!-- Шаблон результата глобального поиска -->
         <DataTemplate x:Key="SearchResultTemplate">
             <Border Background="Transparent" Padding="5" Margin="2" Cursor="Hand">
                 <Grid>
@@ -77,8 +59,6 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
-                    <!-- Иконка -->
                     <Border Grid.Column="0" Width="30" Height="30" CornerRadius="15"
                             Background="{Binding Type, Converter={StaticResource SearchTypeToColorConverter}}"
                             Margin="0,0,10,0">
@@ -86,36 +66,31 @@
                                    Foreground="White" FontSize="14" 
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-
-                    <!-- Информация -->
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap"/>
-                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="Gray" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{DynamicResource BorderBrush}" TextWrapping="Wrap"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                            <TextBlock Text="{Binding ChatType}" FontSize="10" Foreground="Blue" 
+                            <TextBlock Text="{Binding ChatType}" FontSize="10" Foreground="{DynamicResource AccentBrush}" 
                                        Visibility="{Binding Type, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=chat}"/>
-                            <TextBlock Text="{Binding MemberCount, StringFormat='{}Участников: {0}'}" FontSize="10" Foreground="Green"
+                            <TextBlock Text="{Binding MemberCount, StringFormat='{}Участников: {0}'}" FontSize="10" Foreground="{DynamicResource SuccessBrush}"
                                        Margin="5,0,0,0"
                                        Visibility="{Binding Type, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=chat}"/>
-                            <TextBlock Text="{Binding Similarity, StringFormat='{}Схожесть: {0:P0}'}" FontSize="10" Foreground="Orange"
+                            <TextBlock Text="{Binding Similarity, StringFormat='{}Схожесть: {0:P0}'}" FontSize="10" Foreground="{DynamicResource WarningBrush}"
                                        Margin="5,0,0,0"
                                        Visibility="{Binding Type, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=chat}"/>
                         </StackPanel>
                     </StackPanel>
-
-                    <!-- Статус -->
                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                        <TextBlock Text="В чате" FontSize="11" Foreground="Green"
+                        <TextBlock Text="В чате" FontSize="11" Foreground="{DynamicResource SuccessBrush}"
                                    Visibility="{Binding IsJoined, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                        <!-- Индикатор схожести -->
                         <ProgressBar Width="50" Height="6" Margin="0,2,0,0"
                                      Value="{Binding Similarity, Converter={StaticResource SimilarityToProgressConverter}}"
                                      Maximum="100"
                                      Visibility="{Binding Type, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=chat}">
                             <ProgressBar.Style>
                                 <Style TargetType="ProgressBar">
-                                    <Setter Property="Background" Value="LightGray"/>
-                                    <Setter Property="Foreground" Value="Orange"/>
+                                    <Setter Property="Background" Value="{DynamicResource BorderBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
                                     <Setter Property="BorderThickness" Value="0"/>
                                 </Style>
                             </ProgressBar.Style>
@@ -125,63 +100,246 @@
             </Border>
         </DataTemplate>
 
-        <!-- Шаблон для сообщений других пользователей -->
+        <!-- Шаблон сообщения от другого пользователя -->
         <DataTemplate x:Key="OtherMessageTemplate">
-            <Border Margin="5,2,50,2" Padding="8" Background="#FFF0F0F0" CornerRadius="5" HorizontalAlignment="Left">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding User.Name}" 
-                           FontWeight="Bold"
-                           Margin="0,0,5,0"/>
-                        <TextBlock Text="{Binding User.Surname}" 
-                           FontWeight="Bold"/>
-                        <TextBlock Text=": " 
-                           FontWeight="Bold"/>
+            <Border Margin="5,2,50,2" Padding="8" CornerRadius="5" HorizontalAlignment="Left"
+                    Background="{DynamicResource MessageOtherBackgroundBrush}"
+                    Tag="{Binding}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource MessageOtherBackgroundBrush}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsDeleted}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource MessageDeletedBackgroundBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- Основное содержимое -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="32" Height="32" CornerRadius="16" Margin="0,0,8,0" Background="{DynamicResource BorderBrush}">
+                            <Image Stretch="UniformToFill" Source="{Binding User.AvatarImageId, Converter={StaticResource AvatarImageConverter}}"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding User.Name}" FontWeight="Bold" Margin="0,0,5,0"/>
+                                <TextBlock Text="{Binding User.Surname}" FontWeight="Bold"/>
+                                <TextBlock Text=": " FontWeight="Bold"/>
+                            </StackPanel>
+                            <!-- Цитата -->
+                            <Border Background="{DynamicResource SecondaryBackgroundBrush}" CornerRadius="3" Padding="4" Margin="0,2,0,4"
+                                    Visibility="{Binding IdMessagesReferred, Converter={StaticResource NullToVisibilityConverter}}" Cursor="Hand">
+                                <TextBlock Text="{Binding ReferredMessagePreview}" FontSize="11" Foreground="{DynamicResource BorderBrush}" TextTrimming="CharacterEllipsis"/>
+                            </Border>
+                            <TextBlock Text="{Binding Message.Data}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            <TextBlock Text="🗑️ Сообщение удалено" FontSize="11" Foreground="{DynamicResource ErrorBrush}" FontStyle="Italic"
+                                       HorizontalAlignment="Center" Margin="0,4,0,0"
+                                       Visibility="{Binding IsDeleted, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                            <!-- Блок файла -->
+                            <Border Background="{DynamicResource SecondaryBackgroundBrush}" CornerRadius="4" Padding="6" Margin="0,5,0,0"
+                                    Visibility="{Binding File, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                                <StackPanel>
+                                    <Image Source="{Binding File.LocalFilePath}" Stretch="Uniform" MaxWidth="200" MaxHeight="150"
+                                           Margin="0,0,0,5" Visibility="{Binding File, Converter={StaticResource FileToImageVisibilityConverter}}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="📄" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding File.FileName}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding File.SizeDisplay}" FontSize="11" Foreground="{DynamicResource BorderBrush}"/>
+                                        </StackPanel>
+                                        <Button Content="{Binding File.IsDownloaded, Converter={StaticResource FileDownloadStateConverter}}"
+                                                Width="Auto" Height="24" Margin="10,0,0,0"
+                                                Command="{Binding DataContext.DownloadFileCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                CommandParameter="{Binding File.FileId}" ToolTip="Скачать или открыть файл"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="{Binding DateAndTime, StringFormat='{}{0:HH:mm}'}" FontSize="11" Foreground="{DynamicResource BorderBrush}" HorizontalAlignment="Right"/>
+                            <!-- Кнопка ... -->
+                            <Button Content="..." Width="30" Height="20" HorizontalAlignment="Right" Margin="0,2,0,0"
+                                    Background="Transparent" BorderThickness="0" FontSize="14" FontWeight="Bold"
+                                    Command="{Binding DataContext.ToggleActionsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip="Показать действия"/>
+                        </StackPanel>
+                    </Grid>
+                    <!-- Панель кнопок -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"
+                                Visibility="{Binding IsActionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Button Content="📝 Ответить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.ReplyCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}"/>
+                        <!--<Button Content="✏ Изменить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.EditMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}" IsEnabled="{Binding CanEdit}"/>-->
+                        <Button Content="❌ Удалить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.DeleteMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}"
+                                Visibility="{Binding IsDeleteButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Background="{DynamicResource ErrorBrush}"/>
+                        <Button Content="↩ Восстановить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.RestoreMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}"
+                                Visibility="{Binding IsRestoreButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Background="{DynamicResource SuccessBrush}"/>
+                        <Button Content="↪ Переслать" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.ForwardMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}" IsEnabled="{Binding CanForward}"/>
+                        <Button Content="✖" Margin="0,0,0,0" Padding="6,2" Background="Gray" Foreground="White"
+                                Command="{Binding DataContext.HideActionsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}"/>
                     </StackPanel>
-                    <TextBlock Text="{Binding Message.Data}" 
-                       TextWrapping="Wrap"
-                       Margin="0,2,0,0"/>
-                    <!-- Удален блок с галочками для чужих сообщений -->
-                    <TextBlock Text="{Binding Message.DateAndTime, StringFormat='{}{0:HH:mm}'}"
-                       FontSize="11"
-                       Foreground="Gray"
-                       HorizontalAlignment="Right"/>
-                </StackPanel>
+                </Grid>
             </Border>
         </DataTemplate>
 
-        <!-- Шаблон для собственных сообщений -->
+        <!-- Шаблон собственного сообщения -->
         <DataTemplate x:Key="OwnMessageTemplate">
-            <Border Margin="50,2,5,2" Padding="8" Background="#FFE3F2FD" CornerRadius="5" HorizontalAlignment="Right">
-                <StackPanel>
-                    <TextBlock Text="{Binding Message.Data}" 
-                       TextWrapping="Wrap"
-                       Margin="0,2,0,0"
-                       HorizontalAlignment="Right"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <TextBlock Text="{Binding Message.DateAndTime, StringFormat='{}{0:HH:mm}'}"
-                        FontSize="11"
-                        Foreground="Gray"
-                        Margin="0,0,5,0"/>
-                        <!-- Галочки статуса прочтения остаются ТОЛЬКО здесь -->
-                        <TextBlock Text="{Binding Message.IsRead, Converter={StaticResource ReadStatusConverter}}"
-                        FontSize="11"
-                        Foreground="{Binding Message.IsRead, Converter={StaticResource ReadStatusColorConverter}}"/>
+            <Border Margin="50,2,5,2" Padding="8" CornerRadius="5" HorizontalAlignment="Right"
+                    Background="{DynamicResource MessageOwnBackgroundBrush}" Tag="{Binding}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource MessageOwnBackgroundBrush}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsDeleted}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource MessageDeletedBackgroundBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0">
+                        <!-- Цитата -->
+                        <Border Background="{DynamicResource SecondaryBackgroundBrush}" CornerRadius="3" Padding="4" Margin="0,2,0,4"
+                                Visibility="{Binding IdMessagesReferred, Converter={StaticResource NullToVisibilityConverter}}" Cursor="Hand">
+                            <TextBlock Text="{Binding ReferredMessagePreview}" FontSize="11" Foreground="{DynamicResource BorderBrush}" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                        <!-- Режим редактирования -->
+                        <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBox Text="{Binding EditText, UpdateSourceTrigger=PropertyChanged}" 
+                                     TextWrapping="Wrap" MinWidth="200" MaxWidth="400" Margin="0,2,0,5"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить" Margin="0,0,5,0" Padding="8,2"
+                                        Command="{Binding DataContext.SaveEditedMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                        CommandParameter="{Binding IdMessage}"/>
+                                <Button Content="Отмена" Padding="8,2"
+                                        Command="{Binding DataContext.CancelEditMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                        CommandParameter="{Binding IdMessage}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Message.Data}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Visibility="{Binding IsEditing, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                        <TextBlock Text="🗑️ Сообщение удалено" FontSize="11" Foreground="{DynamicResource ErrorBrush}" FontStyle="Italic"
+                                   HorizontalAlignment="Center" Margin="0,4,0,0"
+                                   Visibility="{Binding IsDeleted, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                        <!-- Блок файла -->
+                        <Border Background="{DynamicResource SecondaryBackgroundBrush}" CornerRadius="4" Padding="6" Margin="0,5,0,0"
+                                Visibility="{Binding File, Converter={StaticResource NullToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <StackPanel>
+                                <Image Source="{Binding File.LocalFilePath}" Stretch="Uniform" MaxWidth="200" MaxHeight="150"
+                                       Margin="0,0,0,5" Visibility="{Binding File, Converter={StaticResource FileToImageVisibilityConverter}}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📄" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding File.FileName}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding File.SizeDisplay}" FontSize="11" Foreground="{DynamicResource BorderBrush}"/>
+                                    </StackPanel>
+                                    <Button Content="{Binding File.IsDownloaded, Converter={StaticResource FileDownloadStateConverter}}"
+                                            Width="Auto" Height="24" Margin="10,0,0,0"
+                                            Command="{Binding DataContext.DownloadFileCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding File.FileId}" ToolTip="Скачать или открыть файл"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+                            <TextBlock Text="{Binding DateAndTime, StringFormat='{}{0:HH:mm}'}" FontSize="11" Foreground="{DynamicResource BorderBrush}" Margin="0,0,5,0"/>
+                            <TextBlock Text="{Binding IsRead, Converter={StaticResource ReadStatusConverter}}" FontSize="11"
+                                       Foreground="{Binding IsRead, Converter={StaticResource ReadStatusColorConverter}}"/>
+                            <TextBlock Text=" ✎" FontSize="11" Foreground="{DynamicResource WarningBrush}" 
+                                       Visibility="{Binding IsUpdate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                       ToolTip="Сообщение отредактировано"/>
+                        </StackPanel>
+                        <!-- Кнопка ... -->
+                        <Button Content="..." Width="30" Height="20" HorizontalAlignment="Right" Margin="0,2,0,0"
+                                Background="Transparent" BorderThickness="0" FontSize="14" FontWeight="Bold"
+                                Command="{Binding DataContext.ToggleActionsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}"
+                                ToolTip="Показать действия"/>
                     </StackPanel>
-                </StackPanel>
-
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"
+                                Visibility="{Binding IsActionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Button Content="📝 Ответить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.ReplyCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}"/>
+                        <Button Content="✏ Изменить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.EditMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}" IsEnabled="{Binding CanEdit}"/>
+                        <Button Content="❌ Удалить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.DeleteMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}"
+                                Visibility="{Binding IsDeleteButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Background="{DynamicResource ErrorBrush}"/>
+                        <Button Content="↩ Восстановить" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.RestoreMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}"
+                                Visibility="{Binding IsRestoreButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Background="{DynamicResource SuccessBrush}"/>
+                        <Button Content="↪ Переслать" Margin="0,0,5,0" Padding="6,2"
+                                Command="{Binding DataContext.ForwardMessageCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding IdMessage}" IsEnabled="{Binding CanForward}"/>
+                        <Button Content="✖" Margin="0,0,0,0" Padding="6,2" Background="Gray" Foreground="White"
+                                Command="{Binding DataContext.HideActionsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                CommandParameter="{Binding}"/>
+                    </StackPanel>
+                </Grid>
             </Border>
+        </DataTemplate>
+
+        <!-- Шаблон участника -->
+        <DataTemplate x:Key="ParticipantTemplate">
+            <StackPanel Orientation="Horizontal" Margin="2">
+                <Border Width="24" Height="24" CornerRadius="12" Margin="0,0,5,0" Background="{DynamicResource BorderBrush}">
+                    <Image Width="24" Height="24" Stretch="UniformToFill"
+                           Source="{Binding AvatarImageId, Converter={StaticResource AvatarImageConverter}}"/>
+                </Border>
+                <TextBlock Text="{Binding FullName}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="UserSearchResultTemplate">
+            <StackPanel Orientation="Horizontal" Margin="2">
+                <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentBrush}" Margin="0,0,5,0">
+                    <TextBlock Text="👤" Foreground="White" FontSize="12" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+            </StackPanel>
         </DataTemplate>
     </Page.Resources>
 
+    <!-- Основная сетка -->
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Левая панель: Список чатов и поиск -->
-        <Grid Grid.Column="0" Background="#FFF5F5F5">
+        <!-- Левая панель -->
+        <Grid Grid.Column="0" Background="{DynamicResource SidePanelBackgroundBrush}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -190,106 +348,60 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-
-            <!-- Заголовок -->
-            <Border Grid.Row="0" Background="#FF2196F3" Padding="10">
+            <Border Grid.Row="0" Background="{DynamicResource ButtonBackgroundBrush}" Padding="10">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0" 
-                               Text="{Binding UserName}" 
-                               Foreground="White" 
-                               FontSize="14"
-                               FontWeight="Bold"/>
-
-                    <!-- Переключатель режима поиска -->
-                    <ToggleButton Grid.Column="1" 
-                                  Content="{Binding SearchInfo}"
-                                  IsChecked="{Binding IsGlobalSearchMode}"
-                                  Foreground="White"
-                                  Background="Transparent"
-                                  BorderBrush="White"
-                                  BorderThickness="1"
-                                  Padding="5,2"
-                                  Margin="5,0,0,0"
-                                  ToolTip="Переключить режим поиска"/>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding UserName}" Foreground="{DynamicResource ButtonForegroundBrush}" FontSize="14" FontWeight="Bold"/>
+                        <ToggleButton Content="{Binding SearchInfo}"
+                                      IsChecked="{Binding IsGlobalSearchMode}"
+                                      Foreground="{DynamicResource ButtonForegroundBrush}" Background="Transparent"
+                                      BorderBrush="{DynamicResource ButtonForegroundBrush}" BorderThickness="1"
+                                      Padding="5,2" Margin="0,5,0,0"
+                                      ToolTip="Переключить режим поиска"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button Content="⚙" Click="OpenSettings_Click" 
+                                Background="Transparent" Foreground="{DynamicResource ButtonForegroundBrush}" BorderThickness="0"
+                                FontSize="14" Width="30" Height="30" ToolTip="Настройки"/>
+                        <Button Content="🛡" Click="OpenAdminPanel_Click" 
+                                Background="Transparent" Foreground="{DynamicResource ButtonForegroundBrush}" BorderThickness="0"
+                                FontSize="14" Width="30" Height="30"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                ToolTip="Администрирование"/>
+                    </StackPanel>
                 </Grid>
             </Border>
-
-            <!-- Поиск -->
-            <Grid Grid.Row="1" Margin="5" Background="White">
+            <Grid Grid.Row="1" Margin="5" Background="{DynamicResource SecondaryBackgroundBrush}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-
-                <TextBox Grid.Column="0"
-                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         Padding="5"
-                         VerticalContentAlignment="Center"/>
-
-                <Button Grid.Column="1" 
-                        Content="🔍"
-                        Margin="5,0,0,0"
-                        Padding="10,5"
-                        Command="{Binding ExecuteSearchCommand}"
-                        ToolTip="Выполнить поиск"/>
+                <TextBox Grid.Column="0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Padding="5" VerticalContentAlignment="Center"/>
+                <Button Grid.Column="1" Content="🔍" Margin="5,0,0,0" Padding="10,5"
+                        Command="{Binding ExecuteSearchCommand}" ToolTip="Выполнить поиск"/>
             </Grid>
-
-            <!-- Информация о режиме поиска -->
-            <Border Grid.Row="2" Background="#FFE8F5E8" 
-                    Padding="5" Margin="5,0,5,5">
-                <TextBlock Text="{Binding SearchInfo}" 
-                           FontSize="11"
-                           Foreground="Green"
-                           HorizontalAlignment="Center"/>
+            <Border Grid.Row="2" Background="{DynamicResource SecondaryBackgroundBrush}" Padding="5" Margin="5,0,5,5">
+                <TextBlock Text="{Binding SearchInfo}" FontSize="11" Foreground="{DynamicResource SuccessBrush}" HorizontalAlignment="Center"/>
             </Border>
-
-            <!-- Кнопки действий -->
             <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="5">
-                <Button Content="Создать чат" 
-                        Margin="2" 
-                        Padding="5,2"
-                        Command="{Binding CreateChatCommand}"
-                        ToolTip="Создать новый чат"/>
-                <Button Content="Пользователи чата" 
-                        Margin="2" 
-                        Padding="5,2"
-                        Command="{Binding ShowChatUsersCommand}"
-                        ToolTip="Показать пользователей выбранного чата"
-                        IsEnabled="{Binding IsChatSelected}"/>
-                <Button Content="Обновить список" 
-                        Margin="2" 
-                        Padding="5,2"
-                        ToolTip="Обновить список чатов" 
-                        Click="RefreshChatsButton_Click"/>
+                <Button Content="Создать чат" Margin="2" Padding="5,2"
+                        Command="{Binding CreateChatCommand}" ToolTip="Создать новый чат"/>
             </StackPanel>
-
-            <!-- Заголовок списка -->
-            <TextBlock Grid.Row="4" 
-                       Text="{Binding SearchInfo}"
-                       Margin="5,10,5,5"
-                       FontWeight="Bold"
-                       FontSize="12"/>
-
-            <!-- Список чатов/результатов -->
-            <ListBox Grid.Row="5" 
-                     ItemsSource="{Binding CurrentItems}"
-                     SelectedItem="{Binding SelectedItem}"
-                     Background="White"
-                     BorderThickness="0">
+            <TextBlock Grid.Row="4" Text="{Binding SearchInfo}" Margin="5,10,5,5" FontWeight="Bold" FontSize="12"/>
+            <ListBox Grid.Row="5" ItemsSource="{Binding CurrentItems}" SelectedItem="{Binding SelectedItem}"
+                     Background="Transparent" BorderThickness="0">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <ContentControl Content="{Binding}">
                             <ContentControl.Style>
                                 <Style TargetType="ContentControl">
                                     <Setter Property="ContentTemplate" Value="{StaticResource ChatTemplate}"/>
-
                                     <Style.Triggers>
-                                        <!-- Для SearchResult используем SearchResultTemplate -->
                                         <DataTrigger Binding="{Binding Type}" Value="chat">
                                             <Setter Property="ContentTemplate" Value="{StaticResource SearchResultTemplate}"/>
                                         </DataTrigger>
@@ -308,62 +420,20 @@
             </ListBox>
         </Grid>
 
-        <!-- Правая панель: Чат -->
+        <!-- Центральная панель -->
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
-            <!-- Заголовок чата с кнопками -->
-            <Border Grid.Row="0" Background="#FFE3F2FD" Padding="10">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <StackPanel Grid.Column="0" Orientation="Vertical">
-                        <TextBlock Text="{Binding ChatTitle}" 
-                                   FontSize="16"
-                                   FontWeight="Bold"/>
-                        <TextBlock Text="{Binding SelectedChat.ChatType.Name, StringFormat='{}Тип: {0}'}"
-                                   FontSize="11"
-                                   Foreground="Gray"
-                                   Visibility="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                    </StackPanel>
-
-                    <!-- Кнопки действий с чатом -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal">
-                        <Button Content="Пользователи" 
-                            Margin="5,0,0,0"
-                            Padding="5,2"
-                            Command="{Binding ShowChatUsersCommand}"
-                            Visibility="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            ToolTip="Показать пользователей чата"/>
-                        <Button Content="Прочитано" 
-                            Margin="5,0,0,0"
-                            Padding="5,2"
-                            Command="{Binding MarkAsReadCommand}"
-                            Visibility="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            ToolTip="Отметить все сообщения как прочитанные"/>
-                        <Button Content="Выйти" 
-                            Margin="5,0,0,0"
-                            Padding="5,2"
-                            Command="{Binding LeaveChatCommand}"
-                            Visibility="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            ToolTip="Выйти из чата"
-                            IsEnabled="{Binding IsChatSelected}"/>
-                    </StackPanel>
-                </Grid>
+            <Border Grid.Row="0" Background="{DynamicResource ChatHeaderBackgroundBrush}" Padding="10">
+                <TextBlock Text="{Binding ChatTitle}" FontSize="16" FontWeight="Bold"/>
             </Border>
-
-            <!-- Сообщения -->
-            <ScrollViewer Grid.Row="1" 
-                          VerticalScrollBarVisibility="Auto"
-                          x:Name="MessageScrollViewer">
-                <ItemsControl ItemsSource="{Binding MessageHistory}">
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="MessageScrollViewer">
+                <ItemsControl x:Name="MessagesItemsControl" ItemsSource="{Binding MessageHistory}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <ContentControl Content="{Binding}">
@@ -382,29 +452,114 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
-
-            <!-- Поле ввода -->
             <Grid Grid.Row="2" Margin="5">
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="📎" Width="30" Height="30" Margin="0,0,5,0"
+                        Command="{Binding AttachFileCommand}" ToolTip="Прикрепить файл"/>
+                <TextBox Grid.Column="1" Text="{Binding CurrentMessage, UpdateSourceTrigger=PropertyChanged}"
+                         IsEnabled="{Binding IsChatSelected}" PreviewKeyDown="TextBox_PreviewKeyDown"
+                         VerticalContentAlignment="Center" Padding="5"/>
+                <Button Grid.Column="2" Content="Отправить" Margin="5,0,0,0"
+                        Command="{Binding SendMessageCommand}" IsEnabled="{Binding IsChatSelected}" Padding="10,5"/>
+            </Grid>
+            <Border Grid.Row="3" Background="{DynamicResource PendingFileBackgroundBrush}" Padding="5" Margin="5,0,5,2"
+                    Visibility="{Binding IsFilePending, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="📎" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding PendingFileName}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding PendingFileSize}" FontSize="11" Foreground="{DynamicResource BorderBrush}"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="✖" Command="{Binding CancelPendingFileCommand}"
+                            Background="Transparent" BorderThickness="0" FontSize="14"
+                            Foreground="{DynamicResource ErrorBrush}" Width="25" Height="25"/>
+                </Grid>
+            </Border>
+            <Border Grid.Row="4" Background="{DynamicResource PendingFileBackgroundBrush}" Padding="5" Margin="5,0,5,2"
+                    Visibility="{Binding IsReplying, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding ReplyingPreview}" FontStyle="Italic" Foreground="{DynamicResource BorderBrush}" 
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    <Button Grid.Column="1" Content="✖" Click="CancelReply_Click" 
+                            Background="Transparent" BorderThickness="0" FontSize="14" 
+                            Foreground="{DynamicResource ErrorBrush}" Width="25" Height="25"/>
+                </Grid>
+            </Border>
+        </Grid>
 
-                <TextBox Grid.Column="0" 
-                         Text="{Binding CurrentMessage, UpdateSourceTrigger=PropertyChanged}"
-                         IsEnabled="{Binding IsChatSelected}"
-                         PreviewKeyDown="TextBox_PreviewKeyDown"
-                         VerticalContentAlignment="Center"
-                         Padding="5"
-                         ToolTip="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter='Введите сообщение|Выберите чат для отправки сообщения'}"/>
-
-                <Button Grid.Column="1" 
-                        Content="Отправить" 
-                        Margin="5,0,0,0"
-                        Command="{Binding SendMessageCommand}"
-                        IsEnabled="{Binding IsChatSelected}"
-                        Padding="10,5"
-                        ToolTip="Отправить сообщение"/>
+        <!-- Правая панель -->
+        <Grid Grid.Column="2" Background="{DynamicResource RightPanelBackgroundBrush}" Width="300"
+              Visibility="{Binding IsChatSelected, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource ButtonBackgroundBrush}" Padding="10">
+                <TextBlock Text="{Binding SelectedChat.Name}" Foreground="{DynamicResource ButtonForegroundBrush}" 
+                           FontSize="20" FontWeight="Bold" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" TextAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Row="1" Margin="10">
+                <TextBlock Text="Информация о чате" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBlock Text="{Binding SelectedChat.Description, StringFormat='📝 Описание: {0}'}" 
+                           TextWrapping="Wrap" Margin="0,2" FontSize="12"/>
+                <TextBlock Text="{Binding SelectedChat.ChatType.Description, StringFormat='🏷️ Тип: {0}'}" Margin="0,2" FontSize="12"/>
+                <TextBlock Text="{Binding SelectedChat.CreateDate, StringFormat='📅 Создан: {0:dd.MM.yyyy}'}" Margin="0,2" FontSize="12"/>
+                <TextBlock Text="{Binding ChatParticipants.Count, StringFormat='👥 Участников: {0}'}" Margin="0,2" FontSize="12"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Margin="10">
+                <Button Content="➕ Добавить участника" 
+                        Command="{Binding ToggleAddUserPanelCommand}" 
+                        IsEnabled="{Binding IsChatMember}" Margin="0,2"/>
+                <Button Content="🚪 Выйти из чата" 
+                        Command="{Binding LeaveChatCommand}" 
+                        IsEnabled="{Binding IsChatMember}" Margin="0,2"/>
+            </StackPanel>
+            <Grid Grid.Row="3">
+                <ListBox ItemsSource="{Binding ChatParticipants}" 
+                         Visibility="{Binding IsAddingUser, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                         Background="Transparent" BorderThickness="0" Margin="5,0"
+                         ItemTemplate="{StaticResource ParticipantTemplate}"/>
+                <Grid Visibility="{Binding IsAddingUser, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="{DynamicResource SecondaryBackgroundBrush}" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding UserSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="3"/>
+                            <Button Grid.Column="1" Content="🔍" Command="{Binding SearchUsersCommand}" Padding="5,2" Margin="3,0,0,0"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="1" Text="{Binding UserSearchStatus}" FontSize="11" Foreground="{DynamicResource SuccessBrush}" Margin="5,2"/>
+                    <ListBox Grid.Row="2" ItemsSource="{Binding UserSearchResults}"
+                             SelectedItem="{Binding SelectedUserSearchResult}"
+                             Background="Transparent" BorderThickness="0" Margin="5,0">
+                        <ListBox.ItemTemplate>
+                            <StaticResource ResourceKey="UserSearchResultTemplate"/>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
             </Grid>
         </Grid>
     </Grid>
