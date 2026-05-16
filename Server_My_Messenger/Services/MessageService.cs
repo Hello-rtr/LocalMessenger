@@ -1,83 +1,65 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Server_My_Messenger.Models;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Server_My_Messenger
 {
     public class MessageService
     {
         private readonly LocalMessangerDbContext _context;
-
-        public MessageService(LocalMessangerDbContext context)
-        {
-            _context = context;
-        }
+        public MessageService(LocalMessangerDbContext context) { _context = context; }
 
         public async Task<int> GetUnreadCountAsync(int userId, int chatId)
         {
-            try
-            {
-                return await _context.MessageUserInChats
-                    .Where(muc => muc.IdChat == chatId && muc.IdUser != userId)
-                    .Include(muc => muc.IdMessageNavigation)
-                    .CountAsync(muc => !muc.IdMessageNavigation.IsRead);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка получения количества непрочитанных сообщений: {ex.Message}");
-                return 0;
-            }
+            return await _context.MessageUserInChats
+                .Where(muc => muc.IdChat == chatId && muc.IdUser != userId && !muc.IsRead)
+                .CountAsync();
         }
 
         public async Task<List<MessageUserInChat>> GetUnreadMessagesAsync(int userId, int chatId, int limit = 20)
         {
-            try
-            {
-                return await _context.MessageUserInChats
-                    .Where(muc => muc.IdChat == chatId && muc.IdUser != userId)
-                    .Include(muc => muc.IdMessageNavigation)
-                    .Include(muc => muc.IdUserNavigation)
-                    .Where(muc => !muc.IdMessageNavigation.IsRead)
-                    .OrderByDescending(muc => muc.IdMessageNavigation.DateAndTime)
-                    .Take(limit)
-                    .OrderBy(muc => muc.IdMessageNavigation.DateAndTime)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка получения непрочитанных сообщений: {ex.Message}");
-                return new List<MessageUserInChat>();
-            }
+            return await _context.MessageUserInChats
+                .Where(muc => muc.IdChat == chatId && muc.IdUser != userId && !muc.IsRead)
+                .Include(muc => muc.IdMessageNavigation)
+                .Include(muc => muc.IdUserNavigation)
+                .OrderByDescending(muc => muc.DateAndTime)
+                .Take(limit)
+                .OrderBy(muc => muc.DateAndTime)
+                .ToListAsync();
         }
 
-        public async Task<MessageUserInChat> SendMessageAsync(int chatId, int userId, string messageText)
+        public async Task<MessageUserInChat> SendMessageAsync(int chatId, int userId, string messageText, int? fileId = null, int? referredMessageId = null)
         {
             var message = new Message
             {
                 Data = messageText,
-                DateAndTime = DateTime.Now,
-                IsDeleted = false,
-                IsUpdate = false,
-                IsRead = false
+                FileId = fileId   // <-- теперь сохраняется!
             };
-
             _context.Messages.Add(message);
             await _context.SaveChangesAsync();
 
-            var messageUserInChat = new MessageUserInChat
+            var messageInChat = new MessageUserInChat
             {
                 IdMessage = message.Id,
                 IdChat = chatId,
-                IdUser = userId
+                IdUser = userId,
+                DateAndTime = DateTime.Now,
+                IsDeleted = false,
+                IsRead = false,
+                IsUpdate = false,
+                IdMessagesReferred = referredMessageId
             };
-
-            _context.MessageUserInChats.Add(messageUserInChat);
+            _context.MessageUserInChats.Add(messageInChat);
             await _context.SaveChangesAsync();
 
             return await _context.MessageUserInChats
                 .Include(muc => muc.IdMessageNavigation)
                 .Include(muc => muc.IdUserNavigation)
-                .FirstOrDefaultAsync(muc => muc.IdMessage == message.Id && muc.IdChat == chatId && muc.IdUser == userId);
+                .FirstOrDefaultAsync(muc => muc.IdMessage == message.Id && muc.IdChat == chatId && muc.IdUser == userId)
+                ?? messageInChat;
         }
 
         public async Task<List<MessageUserInChat>> GetChatHistoryAsync(int chatId, int limit = 100)
@@ -88,77 +70,89 @@ namespace Server_My_Messenger
                 .Include(muc => muc.IdChatNavigation)
                     .ThenInclude(c => c.ChatType)
                 .Where(muc => muc.IdChat == chatId)
-                .OrderByDescending(muc => muc.IdMessageNavigation.DateAndTime)
+                .OrderByDescending(muc => muc.DateAndTime)
                 .Take(limit)
-                .OrderBy(muc => muc.IdMessageNavigation.DateAndTime)
+                .OrderBy(muc => muc.DateAndTime)
                 .ToListAsync();
+        }
+
+        // Добавить метод в класс MessageService
+        public async Task<MessageUserInChat?> UpdateMessageAsync(int messageId, int chatId, int userId, string newContent)
+        {
+            // Находим запись MessageUserInChat
+            var messageEntry = await _context.MessageUserInChats
+                .Include(m => m.IdMessageNavigation)
+                .Include(m => m.IdUserNavigation)
+                .FirstOrDefaultAsync(m => m.IdMessage == messageId && m.IdChat == chatId && m.IdUser == userId);
+
+            if (messageEntry == null)
+                return null;
+
+            // Обновляем текст в связанной таблице Messages
+            if (messageEntry.IdMessageNavigation != null)
+            {
+                messageEntry.IdMessageNavigation.Data = newContent;
+                messageEntry.IsUpdate = true;
+                messageEntry.DateAndTime = DateTime.Now; // опционально: обновляем время последнего изменения
+                await _context.SaveChangesAsync();
+            }
+
+            return messageEntry;
+        }
+
+        public async Task<MessageUserInChat?> GetMessageWithDetailsAsync(int messageId, int chatId)
+        {
+            return await _context.MessageUserInChats
+                .Include(m => m.IdMessageNavigation)
+                .Include(m => m.IdUserNavigation)
+                .FirstOrDefaultAsync(m => m.IdMessage == messageId && m.IdChat == chatId);
         }
 
         public async Task<MessageUserInChat?> MarkMessageAsReadAsync(int messageId, int readerUserId)
         {
-            var message = await _context.Messages.FindAsync(messageId);
-            if (message == null)
-                return null;
+            var entries = await _context.MessageUserInChats
+                .Where(muc => muc.IdMessage == messageId)
+                .ToListAsync();
+            foreach (var entry in entries)
+            {
+                if (!entry.IsRead)
+                {
+                    entry.IsRead = true;
+                }
+            }
+            if (entries.Count > 0)
+                await _context.SaveChangesAsync();
 
-            // Проверяем, не прочитано ли уже сообщение
-            if (message.IsRead)
-                return await GetMessageUserInChatWithDetailsAsync(messageId);
-
-            message.IsRead = false;
-            await _context.SaveChangesAsync();
-
-            var messageUserInChat = await GetMessageUserInChatWithDetailsAsync(messageId);
-
-            // Обновляем информацию о прочтении в MessageUserInChat (если нужно)
-            // Эта часть зависит от структуры вашей БД
-            // Если есть таблица для отслеживания, кто прочитал сообщение, добавьте здесь
-
-            return messageUserInChat;
+            return await _context.MessageUserInChats
+                .Include(muc => muc.IdMessageNavigation)
+                .Include(muc => muc.IdUserNavigation)
+                .FirstOrDefaultAsync(muc => muc.IdMessage == messageId);
         }
 
-        // Обновленный метод для отметки всех сообщений как прочитанных
         public async Task<List<MessageUserInChat>> MarkAllMessagesAsReadAsync(int chatId, int readerUserId)
         {
             var messages = await _context.MessageUserInChats
-                .Where(muc => muc.IdChat == chatId && muc.IdUser != readerUserId)
+                .Where(muc => muc.IdChat == chatId && muc.IdUser != readerUserId && !muc.IsRead)
                 .Include(muc => muc.IdMessageNavigation)
-                .Where(muc => !muc.IdMessageNavigation.IsRead)
                 .Include(muc => muc.IdUserNavigation)
                 .Include(muc => muc.IdChatNavigation)
                 .ToListAsync();
-
-            foreach (var messageUserInChat in messages)
+            foreach (var msg in messages)
             {
-                if (messageUserInChat.IdMessageNavigation != null)
-                {
-                    messageUserInChat.IdMessageNavigation.IsRead = true;
-                }
+                msg.IsRead = true;
             }
-
             await _context.SaveChangesAsync();
             return messages;
         }
 
-        // Метод для получения деталей сообщения
-        private async Task<MessageUserInChat?> GetMessageUserInChatWithDetailsAsync(int messageId)
-        {
-            return await _context.MessageUserInChats
-                .Include(muc => muc.IdMessageNavigation)
-                .Include(muc => muc.IdUserNavigation)
-                    .ThenInclude(u => u.Status)
-                .Include(muc => muc.IdChatNavigation)
-                .FirstOrDefaultAsync(muc => muc.IdMessage == messageId);
-        }
-
-        // Метод для получения нескольких сообщений с деталями
         public async Task<List<MessageUserInChat>> GetMessagesWithDetailsAsync(List<int> messageIds)
         {
             return await _context.MessageUserInChats
-                   .Include(m => m.IdMessageNavigation)
-                   .Include(m => m.IdUserNavigation)
-                   .Include(m => m.IdChatNavigation)
-                   .Where(m => messageIds.Contains(m.IdMessage))
-                   .ToListAsync();
+                .Include(m => m.IdMessageNavigation)
+                .Include(m => m.IdUserNavigation)
+                .Include(m => m.IdChatNavigation)
+                .Where(m => messageIds.Contains(m.IdMessage))
+                .ToListAsync();
         }
     }
 }

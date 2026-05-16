@@ -1,21 +1,20 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Server_My_Messenger.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Server_My_Messenger
 {
     public class UserService
     {
         private readonly LocalMessangerDbContext _context;
+        public UserService(LocalMessangerDbContext context) { _context = context; }
 
-        public UserService(LocalMessangerDbContext context)
-        {
-            _context = context;
-        }
-
-        public async Task<User> GetUserByLoginAsync(string login)
+        public async Task<User?> GetUserByLoginAsync(string login)
         {
             return await _context.Users
-                .Include(u => u.Status)
+                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Login == login);
         }
 
@@ -26,10 +25,10 @@ namespace Server_My_Messenger
             return user;
         }
 
-        public async Task<User> GetUserByIdAsync(int id)
+        public async Task<User?> GetUserByIdAsync(int id)
         {
             return await _context.Users
-                .Include(u => u.Status)
+                .Include(u => u.Role)
                 .FirstOrDefaultAsync(u => u.Id == id);
         }
 
@@ -42,7 +41,7 @@ namespace Server_My_Messenger
         public async Task<List<User>> GetAllUsersAsync()
         {
             return await _context.Users
-                .Include(u => u.Status)
+                .Include(u => u.Role)
                 .ToListAsync();
         }
     }

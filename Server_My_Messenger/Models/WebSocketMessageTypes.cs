@@ -28,6 +28,20 @@
         public const string MARK_MULTIPLE_MESSAGES_READ = "MARK_MULTIPLE_MESSAGES_READ";
         public const string CREATE_CHAT_WITH_USER = "CREATE_CHAT_WITH_USER";
         public const string CREATE_CHAT_AND_INVITE = "CREATE_CHAT_AND_INVITE";
+        public const string ADD_USER_TO_CHAT = "ADD_USER_TO_CHAT";
+        public const string DELETE_MESSAGE = "DELETE_MESSAGE";
+        public const string ADMIN_GET_USERS = "ADMIN_GET_USERS";
+        public const string ADMIN_CREATE_USER = "ADMIN_CREATE_USER";
+        public const string ADMIN_UPDATE_USER = "ADMIN_UPDATE_USER";
+        public const string ADMIN_GET_USER_CHATS = "ADMIN_GET_USER_CHATS";
+        public const string ADMIN_GET_ROLES = "ADMIN_GET_ROLES";
+        public const string RESTORE_MESSAGE = "RESTORE_MESSAGE";
+        public const string EDIT_MESSAGE = "EDIT_MESSAGE";
+        public const string ADMIN_GET_ROLES_TREE = "ADMIN_GET_ROLES_TREE";
+        public const string ADMIN_CREATE_ROLE = "ADMIN_CREATE_ROLE";
+        public const string ADMIN_MOVE_ROLE = "ADMIN_MOVE_ROLE";
+        public const string ADMIN_BAN_USER = "ADMIN_BAN_USER";
+        public const string ADMIN_KICK_USER_FROM_CHAT = "ADMIN_KICK_USER_FROM_CHAT";
     }
 
     public static class ResponseMessageTypes
@@ -64,5 +78,18 @@
         public const string MESSAGES_BATCH_READ = "MESSAGES_BATCH_READ";
         public const string CHAT_CREATED_WITH_USER = "CHAT_CREATED_WITH_USER";
         public const string CHAT_CREATED_AND_INVITED = "CHAT_CREATED_AND_INVITED";
+        public const string USER_ADDED_TO_CHAT = "USER_ADDED_TO_CHAT";
+        public const string ADMIN_USERS_LIST = "ADMIN_USERS_LIST";
+        public const string ADMIN_USER_CREATED = "ADMIN_USER_CREATED";
+        public const string ADMIN_USER_UPDATED = "ADMIN_USER_UPDATED";
+        public const string ADMIN_USER_CHATS = "ADMIN_USER_CHATS";
+        public const string ADMIN_ROLES_LIST = "ADMIN_ROLES_LIST";
+        public const string MESSAGE_RESTORED = "MESSAGE_RESTORED";
+        public const string MESSAGE_UPDATED = "MESSAGE_UPDATED";
+        public const string ADMIN_ROLES_TREE = "ADMIN_ROLES_TREE";
+        public const string ADMIN_ROLE_CREATED = "ADMIN_ROLE_CREATED";
+        public const string ADMIN_ROLE_MOVED = "ADMIN_ROLE_MOVED";
+        public const string ADMIN_USER_BANNED = "ADMIN_USER_BANNED";
+        public const string ADMIN_USER_KICKED = "ADMIN_USER_KICKED";
     }
 }

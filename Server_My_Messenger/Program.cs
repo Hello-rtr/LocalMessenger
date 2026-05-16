@@ -1,31 +1,36 @@
 ﻿// Подключаем необходимые пространства имен
-using Client_My_Messenger.Models;
 using Microsoft.AspNetCore.WebSockets;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Server_My_Messenger;
 using Server_My_Messenger.Models;
+using Server_My_Messenger.Services;
 using System;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Net.WebSockets;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
+using System.Threading.Tasks;
 
-// Основной код приложения
+var uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles");
+if (!Directory.Exists(uploadFolder)) Directory.CreateDirectory(uploadFolder);
+var encryptionKey = "HelloEmptySSG812!";   // в реальном проекте брать из конфигурации
 var builder = WebApplication.CreateBuilder(args);
 
-// Конфигурация подключения к базе данных
+// Конфигурация подключения к новой базе данных
 builder.Services.AddDbContext<LocalMessangerDbContext>(options =>
-    options.UseSqlServer("Server=HELLO\\HELLOSQL;Database=LocalMessangerDB;Trusted_Connection=True;TrustServerCertificate=true;"));
+    options.UseSqlServer("Server=HELLO\\HELLOSQL;Database=Messenger_DB_Release;Trusted_Connection=True;TrustServerCertificate=true;"));
 
 // Регистрация сервисов
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ChatService>();
 builder.Services.AddScoped<MessageService>();
+builder.Services.AddScoped<RoleService>();
 
 // Регистрируем службу WebSockets с настройками
 builder.Services.AddWebSockets(options =>
@@ -35,9 +40,10 @@ builder.Services.AddWebSockets(options =>
 
 var app = builder.Build();
 
-app.UseDefaultFiles(); // Это для index.html
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseWebSockets();
+
 
 // Маршрут для WebSocket соединений
 app.Map("/ws", async context =>
@@ -60,7 +66,6 @@ app.Map("/ws", async context =>
             LastActivityTime = DateTime.Now
         };
 
-        // Используем Task.Run вместо Thread
         _ = Task.Run(async () =>
         {
             await WebSocketServer.HandleClientAsync(clientInfo, app.Services);
@@ -98,21 +103,13 @@ app.MapGet("/api/user/{id}", async (int id) =>
     var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
 
     var user = await context.Users
-        .Include(u => u.Status)
+        .Include(u => u.Role)
         .FirstOrDefaultAsync(u => u.Id == id);
 
     if (user == null)
         return Results.NotFound(new { error = "Пользователь не найден" });
 
-    // Автоматически обновляем статус на основе реального подключения
     var isOnline = WebSocketServer.IsUserOnline(user.Id);
-    if (user.StatusId != (isOnline ? 1 : 2))
-    {
-        user.StatusId = isOnline ? 1 : 2;
-        user.DateOfLastActivity = DateTime.Now;
-        await context.SaveChangesAsync();
-    }
-
     return Results.Json(new
     {
         user.Id,
@@ -122,8 +119,9 @@ app.MapGet("/api/user/{id}", async (int id) =>
         user.SecondSurname,
         user.CreateDate,
         user.DateOfLastActivity,
-        user.UrlAvatar,
-        Status = user.Status?.Name,
+        RoleName = user.Role?.RoleName,
+        AvatarImageId = user.AvatarImageId,
+        Status = isOnline,
         IsOnline = isOnline,
         LastSeen = WebSocketServer.GetUserLastActivity(user.Id) ?? user.DateOfLastActivity
     });
@@ -139,9 +137,7 @@ app.MapGet("/api/chat/{id}", async (int id) =>
         .Include(c => c.ChatType)
         .Include(c => c.UserInChats)
             .ThenInclude(uc => uc.User)
-                .ThenInclude(u => u.Status)
-        .Include(c => c.UserInChats)
-            .ThenInclude(uc => uc.Role)
+                .ThenInclude(u => u.Role)
         .FirstOrDefaultAsync(c => c.Id == id);
 
     if (chat == null)
@@ -167,31 +163,114 @@ app.MapGet("/api/chat/{id}", async (int id) =>
                 Name = uc.User?.Name,
                 Surname = uc.User?.Surname,
                 SecondSurname = uc.User?.SecondSurname,
-                Role = uc.Role?.Role,
+                RoleName = uc.NameRole,
+                Permissions = new
+                {
+                    CanSendMessages = uc.SendingMessages,
+                    CanDeleteMessages = uc.DeletingMessages,
+                    CanSendMedia = uc.SendingMedia
+                },
                 DateOfEntry = uc.DateOfEntry,
-                UrlAvatar = uc.User?.UrlAvatar,
-                Status = uc.User?.Status?.Name,
-                IsOnline = WebSocketServer.IsUserOnline(uc.UserId),
+                AvatarImageId = uc.User?.AvatarImageId,
+                Status = WebSocketServer.IsUserOnline(uc.UserId),
                 LastSeen = uc.User?.DateOfLastActivity
             }).ToList(),
         MessageCount = await context.MessageUserInChats.CountAsync(m => m.IdChat == id)
     });
 });
 
+static byte[] EncryptFile(byte[] data, string key)
+{
+    using var aes = Aes.Create();
+    aes.Key = DeriveKey(key, aes.KeySize / 8);
+    aes.GenerateIV();
+    using var encryptor = aes.CreateEncryptor();
+    using var ms = new MemoryStream();
+    ms.Write(aes.IV, 0, aes.IV.Length);
+    using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+        cs.Write(data, 0, data.Length);
+    return ms.ToArray();
+}
+
+static byte[] DecryptFile(byte[] encryptedData, string key)
+{
+    using var aes = Aes.Create();
+    aes.Key = DeriveKey(key, aes.KeySize / 8);
+    var iv = new byte[aes.BlockSize / 8];
+    Array.Copy(encryptedData, 0, iv, 0, iv.Length);
+    aes.IV = iv;
+    using var decryptor = aes.CreateDecryptor();
+    using var ms = new MemoryStream();
+    using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Write))
+        cs.Write(encryptedData, iv.Length, encryptedData.Length - iv.Length);
+    return ms.ToArray();
+}
+
+static byte[] DeriveKey(string password, int keyBytes)
+{
+    using var db = new Rfc2898DeriveBytes(password, new byte[] { 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08 }, 10000, HashAlgorithmName.SHA256);
+    return db.GetBytes(keyBytes);
+}
+
 // Запускаем UDP broadcast сервис
 var serverIp = GetLocalIpAddress();
-
-// Запускаем сервис обнаружения
 WebSocketServer.StartDiscoveryService(serverIp);
 
-// При завершении приложения останавливаем discovery
 AppDomain.CurrentDomain.ProcessExit += (s, e) =>
 {
     WebSocketServer.StopDiscoveryService();
     Console.WriteLine("Сервер остановлен");
 };
 
-// Запускаем сервер
+// Загрузка файла
+app.MapPost("/api/upload", async (IFormFile file, LocalMessangerDbContext db, HttpContext httpContext) =>
+{
+    if (file == null || file.Length == 0)
+        return Results.BadRequest("Файл не выбран");
+
+    var uniqueName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
+    var filePath = Path.Combine(uploadFolder, uniqueName);
+
+    using var ms = new MemoryStream();
+    await file.CopyToAsync(ms);
+    var encrypted = EncryptFile(ms.ToArray(), encryptionKey);
+    await File.WriteAllBytesAsync(filePath, encrypted);
+
+    var newFile = new UserFile
+    {
+        FileName = file.FileName,
+        FileUrl = $"/api/files/{uniqueName}",
+        FileSize = file.Length
+    };
+    db.UserFiles.Add(newFile);
+    await db.SaveChangesAsync();
+
+    var baseUrl = $"{httpContext.Request.Scheme}://{httpContext.Request.Host}";
+    return Results.Ok(new { fileId = newFile.FileId, fileName = newFile.FileName, downloadUrl = baseUrl + newFile.FileUrl });
+}).DisableAntiforgery();
+
+// Скачивание файла (расшифровка на лету)
+app.MapGet("/api/files/{fileId:int}", async (int fileId, LocalMessangerDbContext db) =>
+{
+    var fileEntry = await db.UserFiles.FindAsync(fileId);
+    if (fileEntry == null) return Results.NotFound();
+
+    var filePath = Path.Combine(uploadFolder, Path.GetFileName(fileEntry.FileUrl));
+    if (!File.Exists(filePath)) return Results.NotFound();
+
+    var encrypted = await File.ReadAllBytesAsync(filePath);
+    var decrypted = DecryptFile(encrypted, encryptionKey);
+    return Results.File(decrypted, "application/octet-stream", fileEntry.FileName);
+});
+
+// Информация о файле (имя и размер)
+app.MapGet("/api/files/{fileId:int}/info", async (int fileId, LocalMessangerDbContext db) =>
+{
+    var f = await db.UserFiles.FindAsync(fileId);
+    if (f == null) return Results.NotFound();
+    return Results.Ok(new { f.FileId, f.FileName, f.FileSize });
+});
+
 try
 {
     app.Run("http://*:812");
@@ -201,7 +280,6 @@ catch (Exception ex)
     Console.WriteLine($"Ошибка запуска сервера: {ex.Message}");
 }
 
-// Метод для получения локального IP
 static string GetLocalIpAddress()
 {
     try
@@ -218,26 +296,9 @@ static string GetLocalIpAddress()
         }
     }
     catch { }
-
     return "127.0.0.1";
 }
 
-public class SearchResult
-{
-    public string Type { get; set; }
-    public object Data { get; set; }
-    public double Similarity { get; set; }
-}
-
-public class ChatSearchData
-{
-    public Chat Chat { get; set; }
-}
-
-public class UserSearchData
-{
-    public User User { get; set; }
-}
 
 // Статический класс сервера
 public static class WebSocketServer
@@ -246,10 +307,7 @@ public static class WebSocketServer
     public static readonly ConcurrentDictionary<int, string> UserConnectionMap = new();
     public static readonly ConcurrentDictionary<int, HashSet<int>> UserUnreadMessages = new();
 
-    // Время старта сервера
     private static readonly DateTime ServerStartTime = DateTime.Now;
-
-    // UDP discovery
     private static UdpClient _udpBroadcaster;
     private static System.Timers.Timer _discoveryTimer;
     private const int DiscoveryPort = 8124;
@@ -265,50 +323,37 @@ public static class WebSocketServer
         DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     };
 
-    // Метод для проверки онлайн-статуса пользователя
     public static bool IsUserOnline(int userId)
     {
         if (UserConnectionMap.ContainsKey(userId))
         {
-            // Проверяем, действительно ли клиент подключен
             var client = ConnectedClients.Values.FirstOrDefault(c => c.User?.Id == userId);
             return client?.Socket.State == WebSocketState.Open;
         }
         return false;
     }
 
-    // Метод для получения последнего времени активности пользователя
     public static DateTime? GetUserLastActivity(int userId)
     {
         var client = ConnectedClients.Values.FirstOrDefault(c => c.User?.Id == userId);
         return client?.LastActivityTime;
     }
 
-    // Метод для запуска UDP broadcast
     public static void StartDiscoveryService(string serverIp)
     {
         _serverIp = serverIp;
-
         try
         {
             _udpBroadcaster = new UdpClient();
             _udpBroadcaster.EnableBroadcast = true;
-
             _discoveryTimer = new System.Timers.Timer(3000);
-            _discoveryTimer.Elapsed += (sender, e) =>
-            {
-                SendDiscoveryBroadcast();
-            };
+            _discoveryTimer.Elapsed += (sender, e) => { SendDiscoveryBroadcast(); };
             _discoveryTimer.AutoReset = true;
             _discoveryTimer.Enabled = true;
-
             ConsoleWrite("Служба обнаружения запущена", "DISCOVERY", ConsoleColor.DarkCyan);
             SendDiscoveryBroadcast();
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка запуска обнаружения: {ex.Message}", "ERROR", ConsoleColor.Red);
-        }
+        catch (Exception ex) { ConsoleWrite($"Ошибка запуска обнаружения: {ex.Message}", "ERROR", ConsoleColor.Red); }
     }
 
     private static void SendDiscoveryBroadcast()
@@ -316,7 +361,6 @@ public static class WebSocketServer
         try
         {
             if (_udpBroadcaster == null) return;
-
             var discoveryMessage = new
             {
                 Service = "MyMessenger",
@@ -327,31 +371,24 @@ public static class WebSocketServer
                 Timestamp = DateTime.Now,
                 ClientCount = ConnectedClients.Count
             };
-
             var json = JsonSerializer.Serialize(discoveryMessage);
             var data = Encoding.UTF8.GetBytes(json);
-
             var broadcastEndPoint = new IPEndPoint(IPAddress.Broadcast, DiscoveryPort);
             _udpBroadcaster.Send(data, data.Length, broadcastEndPoint);
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка отправки broadcast: {ex.Message}", "ERROR", ConsoleColor.Red);
-        }
+        catch (Exception ex) { ConsoleWrite($"Ошибка отправки broadcast: {ex.Message}", "ERROR", ConsoleColor.Red); }
     }
 
-    // Метод для остановки discovery
     public static void StopDiscoveryService()
     {
         _discoveryTimer?.Stop();
         _discoveryTimer?.Dispose();
         _udpBroadcaster?.Close();
         _udpBroadcaster?.Dispose();
-
         ConsoleWrite("Служба обнаружения остановлена", "DISCOVERY", ConsoleColor.DarkCyan);
     }
 
-    // Метод для улучшенного вывода в консоль
+
     private static void ConsoleWrite(string message, string type = "INFO", ConsoleColor color = ConsoleColor.White)
     {
         var timestamp = DateTime.Now.ToString("HH:mm:ss");
@@ -369,7 +406,6 @@ public static class WebSocketServer
             "DISCOVERY" => "[DISC]",
             _ => "[INFO]"
         };
-
         var originalColor = Console.ForegroundColor;
         Console.ForegroundColor = color;
         Console.WriteLine($"{timestamp} {prefix} {message}");
@@ -384,264 +420,173 @@ public static class WebSocketServer
 
         try
         {
-            // Создаем scope внутри метода
-            using var scope = rootServiceProvider.CreateScope();
-            var userService = scope.ServiceProvider.GetRequiredService<UserService>();
-            var chatService = scope.ServiceProvider.GetRequiredService<ChatService>();
-            var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
-            var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
-            ConsoleWrite($"Новое подключение: {clientInfo.IP}:{clientInfo.Port}", "CONNECT", ConsoleColor.Cyan);
-
-            // Шаг 1: Аутентификация/регистрация
-            while (!authenticated && clientInfo.Socket.State == WebSocketState.Open)
+            // Первый scope для аутентификации
+            using (var scope = rootServiceProvider.CreateScope())
             {
-                var result = await clientInfo.Socket.ReceiveAsync(
-                    new ArraySegment<byte>(buffer),
-                    CancellationToken.None);
+                var userService = scope.ServiceProvider.GetRequiredService<UserService>();
+                var chatService = scope.ServiceProvider.GetRequiredService<ChatService>();
+                var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
 
-                if (result.MessageType == WebSocketMessageType.Text)
+                ConsoleWrite($"Новое подключение: {clientInfo.IP}:{clientInfo.Port}", "CONNECT", ConsoleColor.Cyan);
+
+                while (!authenticated && clientInfo.Socket.State == WebSocketState.Open)
                 {
-                    var jsonData = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                    var result = await clientInfo.Socket.ReceiveAsync(
+                        new ArraySegment<byte>(buffer), CancellationToken.None);
 
-                    try
+                    if (result.MessageType == WebSocketMessageType.Text)
                     {
-                        var authData = JsonSerializer.Deserialize<AuthRequest>(jsonData, JsonOptions);
-
-                        if (authData == null || string.IsNullOrWhiteSpace(authData.Login) ||
-                            string.IsNullOrWhiteSpace(authData.Password))
+                        var jsonData = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                        try
                         {
-                            ConsoleWrite($"Неверные данные от {clientInfo.IP}:{clientInfo.Port}", "ERROR", ConsoleColor.Red);
-                            await SendErrorResponseAsync(clientInfo.Socket, "Неверные данные пользователя");
-                            continue;
-                        }
-
-                        var existingUser = await userService.GetUserByLoginAsync(authData.Login);
-
-                        if (existingUser != null)
-                        {
-                            if (existingUser.Password != authData.Password)
+                            var authData = JsonSerializer.Deserialize<AuthRequest>(jsonData, JsonOptions);
+                            if (authData == null || string.IsNullOrWhiteSpace(authData.Login) ||
+                                string.IsNullOrWhiteSpace(authData.Password))
                             {
-                                ConsoleWrite($"Неверный пароль для {authData.Login}", "AUTH", ConsoleColor.Red);
-                                await SendErrorResponseAsync(clientInfo.Socket, "Неверный пароль");
+                                await SendErrorResponseAsync(clientInfo.Socket, "Неверные данные пользователя");
                                 continue;
                             }
 
-                            currentUser = existingUser;
-
-                            ConsoleWrite($"{currentUser.Login} вошел в систему", "AUTH", ConsoleColor.Green);
-                        }
-                        else
-                        {
-                            if (string.IsNullOrWhiteSpace(authData.Name))
+                            var existingUser = await userService.GetUserByLoginAsync(authData.Login);
+                            if (existingUser != null)
                             {
-                                await SendErrorResponseAsync(clientInfo.Socket, "Имя не может быть пустым");
-                                continue;
-                            }
-
-                            try
-                            {
-                                currentUser = new User
+                                if (!existingUser.Actived)
                                 {
-                                    Login = authData.Login,
-                                    Password = authData.Password,
-                                    Name = authData.Name,
-                                    Surname = authData.Surname ?? "",
-                                    SecondSurname = authData.SecondSurname ?? "",
-                                    CreateDate = DateOnly.FromDateTime(DateTime.Now),
-                                    DateOfLastActivity = DateTime.Now,
-                                    StatusId = 1
-                                };
-
-                                currentUser = await userService.CreateUserAsync(currentUser);
-                                ConsoleWrite($"Новый пользователь: {currentUser.Login} ({currentUser.Name})", "USER", ConsoleColor.Green);
+                                    await SendErrorResponseAsync(clientInfo.Socket, "Ваш аккаунт заблокирован. Обратитесь к администратору.");
+                                    return;
+                                }
+                                if (existingUser.Password != authData.Password)
+                                {
+                                    await SendErrorResponseAsync(clientInfo.Socket, "Неверный пароль");
+                                    continue;
+                                }
+                                currentUser = existingUser;
+                                ConsoleWrite($"{currentUser.Login} вошел в систему", "AUTH", ConsoleColor.Green);
                             }
-                            catch (Exception dbEx)
+                            else
                             {
-                                ConsoleWrite($"Ошибка регистрации {authData.Login}: {dbEx.Message}", "ERROR", ConsoleColor.Red);
-                                await SendErrorResponseAsync(clientInfo.Socket, dbEx.Message);
+                                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
                                 continue;
                             }
+
+                            bool userAlreadyConnected = ConnectedClients.Values
+                                .Any(c => c.User?.Login?.Equals(currentUser.Login, StringComparison.OrdinalIgnoreCase) == true);
+                            if (userAlreadyConnected)
+                            {
+                                await SendErrorResponseAsync(clientInfo.Socket, $"Пользователь '{currentUser.Login}' уже в сети");
+                                continue;
+                            }
+
+                            currentUser.Status = true;
+                            currentUser.DateOfLastActivity = DateTime.Now;
+                            await context.SaveChangesAsync();
+
+                            clientInfo.Nickname = currentUser.Login;
+                            clientInfo.User = currentUser;
+                            authenticated = true;
+
+                            ConnectedClients.TryAdd(clientInfo.ConnectionId, clientInfo);
+                            UserConnectionMap.TryAdd(currentUser.Id, clientInfo.ConnectionId);
+
+                            await SendUserInfoAsync(clientInfo.Socket, currentUser,
+                                existingUser != null ? "Успешная авторизация" : "Успешная регистрация");
+
+                            ConsoleWrite($"{currentUser.Name} {currentUser.Surname} подключился", "CONNECT", ConsoleColor.Green);
+                            ConsoleWrite($"Всего пользователей: {ConnectedClients.Count}", "SYSTEM", ConsoleColor.Blue);
+
+                            await BroadcastSystemMessageAsync($"{currentUser.Name} {currentUser.Surname} присоединился к чату!");
+                            await BroadcastUserStatusChangeAsync(currentUser.Id, true);
+
+                            await LoadUserChatsAsync(clientInfo, userService, chatService);
+                            await SendUnreadNotificationsAsync(clientInfo, rootServiceProvider);
                         }
-
-                        bool userAlreadyConnected = ConnectedClients.Values
-                            .Any(c => c.User?.Login?.Equals(currentUser.Login, StringComparison.OrdinalIgnoreCase) == true);
-
-                        if (userAlreadyConnected)
-                        {
-                            ConsoleWrite($"{currentUser.Login} уже в сети", "ERROR", ConsoleColor.Yellow);
-                            await SendErrorResponseAsync(clientInfo.Socket, $"Пользователь '{currentUser.Login}' уже в сети");
-                            continue;
-                        }
-
-                        currentUser.StatusId = 1; // Online
-                        currentUser.DateOfLastActivity = DateTime.Now;
-                        await context.SaveChangesAsync();
-
-                        clientInfo.Nickname = currentUser.Login;
-                        clientInfo.User = currentUser;
-                        authenticated = true;
-
-                        ConnectedClients.TryAdd(clientInfo.ConnectionId, clientInfo);
-                        UserConnectionMap.TryAdd(currentUser.Id, clientInfo.ConnectionId);
-
-                        await SendUserInfoAsync(clientInfo.Socket, currentUser,
-                            existingUser != null ? "Успешная авторизация" : "Успешная регистрация");
-
-                        ConsoleWrite($"{currentUser.Name} {currentUser.Surname} подключился", "CONNECT", ConsoleColor.Green);
-                        ConsoleWrite($"Всего пользователей: {ConnectedClients.Count}", "SYSTEM", ConsoleColor.Blue);
-
-                        await BroadcastSystemMessageAsync($"{currentUser.Name} {currentUser.Surname} присоединился к чату!");
-                        await BroadcastUserStatusChangeAsync(currentUser.Id, true);
-
-                        // После LoadUserChatsAsync
-                        await LoadUserChatsAsync(clientInfo, userService, chatService);
-
-                        // Отправляем уведомления о непрочитанных сообщениях
-                        await SendUnreadNotificationsAsync(clientInfo, rootServiceProvider);
-
+                        catch (JsonException) { await SendErrorResponseAsync(clientInfo.Socket, "Неверный JSON формат"); continue; }
+                        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, ex.Message); continue; }
                     }
-                    catch (JsonException)
+                    else if (result.MessageType == WebSocketMessageType.Close)
                     {
-                        ConsoleWrite($"Неверный JSON от {clientInfo.IP}", "ERROR", ConsoleColor.Red);
-                        await SendErrorResponseAsync(clientInfo.Socket, "Неверный JSON формат");
-                        continue;
+                        ConsoleWrite($"Закрыто до аутентификации: {clientInfo.IP}", "DISCONNECT", ConsoleColor.DarkGray);
+                        break;
                     }
-                    catch (Exception ex)
-                    {
-                        ConsoleWrite($"Ошибка: {ex.Message}", "ERROR", ConsoleColor.Red);
-                        await SendErrorResponseAsync(clientInfo.Socket, ex.Message);
-                        continue;
-                    }
-                }
-                else if (result.MessageType == WebSocketMessageType.Close)
-                {
-                    ConsoleWrite($"Закрыто до аутентификации: {clientInfo.IP}", "DISCONNECT", ConsoleColor.DarkGray);
-                    break;
                 }
             }
 
-            // Шаг 2: Обработка сообщений после аутентификации
+            // Основной цикл обмена сообщениями
             if (authenticated && currentUser != null)
             {
                 ConsoleWrite($"{currentUser.Login} готов к общению", "SYSTEM", ConsoleColor.DarkGreen);
 
-                // Запускаем таймер для heartbeat
-                var heartbeatTimer = new System.Timers.Timer(30000); // 30 секунд
-                heartbeatTimer.Elapsed += async (sender, e) =>
-                {
-                    if (clientInfo.Socket.State == WebSocketState.Open)
-                    {
-                        try
-                        {
-                            // Отправляем ping для поддержания соединения
-                            var pingMessage = new
-                            {
-                                Type = "PING",
-                                Timestamp = DateTime.Now
-                            };
-                            var pingJson = JsonSerializer.Serialize(pingMessage, JsonOptions);
-                            await SendResponseAsync(clientInfo.Socket, pingJson);
-                        }
-                        catch { }
-                    }
-                    else
-                    {
-                        heartbeatTimer.Stop();
-                        heartbeatTimer.Dispose();
-                    }
-                };
-                heartbeatTimer.AutoReset = true;
-                heartbeatTimer.Enabled = true;
-
                 while (clientInfo.Socket.State == WebSocketState.Open)
                 {
                     var result = await clientInfo.Socket.ReceiveAsync(
-                        new ArraySegment<byte>(buffer),
-                        CancellationToken.None);
+                        new ArraySegment<byte>(buffer), CancellationToken.None);
 
                     if (result.MessageType == WebSocketMessageType.Text)
                     {
                         var messageData = Encoding.UTF8.GetString(buffer, 0, result.Count);
                         clientInfo.LastActivityTime = DateTime.Now;
 
-                        try
+                        // Новый scope для каждого сообщения — ключевое изменение
+                        using (var scope = rootServiceProvider.CreateScope())
                         {
-                            await ProcessClientMessageAsync(clientInfo, messageData, userService, chatService, messageService, rootServiceProvider);
-                        }
-                        catch (Exception ex)
-                        {
-                            ConsoleWrite($"Ошибка у {currentUser.Login}: {ex.Message}", "ERROR", ConsoleColor.Red);
-                            await SendErrorResponseAsync(clientInfo.Socket, ex.Message);
+                            var userService = scope.ServiceProvider.GetRequiredService<UserService>();
+                            var chatService = scope.ServiceProvider.GetRequiredService<ChatService>();
+                            var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
+                            try
+                            {
+                                await ProcessClientMessageAsync(clientInfo, messageData,
+                                    userService, chatService, messageService, scope.ServiceProvider);
+                            }
+                            catch (Exception ex)
+                            {
+                                await SendErrorResponseAsync(clientInfo.Socket, ex.Message);
+                            }
                         }
                     }
-                    else if (result.MessageType == WebSocketMessageType.Close)
-                    {
-                        break;
-                    }
+                    else if (result.MessageType == WebSocketMessageType.Close) break;
                 }
             }
         }
-        catch (WebSocketException ex)
-        {
-            ConsoleWrite($"WebSocket ошибка: {ex.Message}", "ERROR", ConsoleColor.Red);
-        }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Общая ошибка: {ex.Message}", "ERROR", ConsoleColor.Red);
-        }
+        catch (WebSocketException ex) { ConsoleWrite($"WebSocket ошибка: {ex.Message}", "ERROR", ConsoleColor.Red); }
+        catch (Exception ex) { ConsoleWrite($"Общая ошибка: {ex.Message}", "ERROR", ConsoleColor.Red); }
         finally
         {
             ConnectedClients.TryRemove(clientInfo.ConnectionId, out _);
-
             if (clientInfo.User != null)
             {
                 UserConnectionMap.TryRemove(clientInfo.User.Id, out _);
                 ConsoleWrite($"{clientInfo.User.Name} отключился", "DISCONNECT", ConsoleColor.DarkGray);
                 ConsoleWrite($"Осталось пользователей: {ConnectedClients.Count}", "SYSTEM", ConsoleColor.Blue);
 
-                // Обновляем время последней активности пользователя
                 using var scope = rootServiceProvider.CreateScope();
                 var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
                 var userInDb = await context.Users.FindAsync(clientInfo.User.Id);
                 if (userInDb != null)
                 {
-                    userInDb.StatusId = 2;
+                    userInDb.Status = false;
                     userInDb.DateOfLastActivity = DateTime.Now;
                     await context.SaveChangesAsync();
                 }
-
                 await BroadcastSystemMessageAsync($"{clientInfo.User.Name} {clientInfo.User.Surname} покинул чат");
                 await BroadcastUserStatusChangeAsync(clientInfo.User.Id, false);
             }
-            else
-            {
-                ConsoleWrite($"Аноним отключился: {clientInfo.IP}", "DISCONNECT", ConsoleColor.DarkGray);
-            }
+            else { ConsoleWrite($"Аноним отключился: {clientInfo.IP}", "DISCONNECT", ConsoleColor.DarkGray); }
 
             if (clientInfo.Socket.State == WebSocketState.Open)
-            {
-                await clientInfo.Socket.CloseAsync(
-                    WebSocketCloseStatus.NormalClosure,
-                    "Соединение закрыто",
-                    CancellationToken.None);
-            }
-
+                await clientInfo.Socket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Соединение закрыто", CancellationToken.None);
             clientInfo.Socket.Dispose();
         }
     }
-
-
 
     private static async Task LoadUserChatsAsync(ClientInfo clientInfo, UserService userService, ChatService chatService)
     {
         var chats = await chatService.GetUserChatsAsync(clientInfo.User.Id);
         clientInfo.JoinedChats = chats.Select(c => c.Id).ToList();
-
         await SendChatsListAsync(clientInfo, chats);
     }
 
-    private static async Task ProcessClientMessageAsync(ClientInfo clientInfo, string messageData, UserService userService, ChatService chatService, MessageService messageService, IServiceProvider serviceProvider)
+    private static async Task ProcessClientMessageAsync(ClientInfo clientInfo, string messageData,
+       UserService userService, ChatService chatService, MessageService messageService, IServiceProvider serviceProvider)
     {
         try
         {
@@ -649,121 +594,681 @@ public static class WebSocketServer
             if (jsonDoc.RootElement.TryGetProperty("type", out var typeElement))
             {
                 var messageType = typeElement.GetString();
-
                 switch (messageType)
                 {
-                    case WebSocketMessageTypes.TEXT_MESSAGE:
-                        await HandleTextMessage(clientInfo, jsonDoc, messageService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.CREATE_CHAT_AND_INVITE:
-                        await HandleCreateChatAndInvite(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.SELECT_CHAT:
-                        await HandleSelectChat(clientInfo, jsonDoc, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.GET_CHATS:
-                        await HandleGetChats(clientInfo, chatService);
-                        break;
-
-                    case WebSocketMessageTypes.GET_HISTORY:
-                        await HandleGetHistory(clientInfo, messageService);
-                        break;
-
-                    case WebSocketMessageTypes.GET_USERS:
-                        await HandleGetUsersAsync(clientInfo, userService);
-                        break;
-
-                    case WebSocketMessageTypes.AUTH:
-                        await HandleAuthCommand(clientInfo, jsonDoc, userService, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.CREATE_CHAT:
-                        await HandleCreateChat(clientInfo, jsonDoc, chatService);
-                        break;
-
-                    case WebSocketMessageTypes.CREATE_CHAT_WITH_USER:
-                        await HandleCreateChatWithUser(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.CREATE_PRIVATE_CHAT:
-                        await HandleCreatePrivateChat(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.JOIN_CHAT:
-                        await HandleJoinChat(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.LEAVE_CHAT:
-                        await HandleLeaveChat(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.UPDATE_PROFILE:
-                        await HandleUpdateProfile(clientInfo, jsonDoc, userService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.MARK_AS_READ:
-                        await HandleMarkAsRead(clientInfo, jsonDoc, messageService);
-                        break;
-
-                    case WebSocketMessageTypes.GET_CHAT_USERS:
-                        await HandleGetChatUsers(clientInfo, jsonDoc, chatService);
-                        break;
-
-                    case WebSocketMessageTypes.UPDATE_USER_ROLE:
-                        await HandleUpdateUserRole(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.UPLOAD_AVATAR:
-                        await HandleUploadAvatar(clientInfo, jsonDoc, userService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.UPDATE_STATUS:
-                        await HandleUpdateStatus(clientInfo, jsonDoc, userService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.MARK_CHAT_AS_READ:
-                        await HandleMarkChatAsRead(clientInfo, jsonDoc, messageService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.MARK_MULTIPLE_READ:
-                        await HandleMarkMultipleMessagesRead(clientInfo, jsonDoc, messageService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.SEARCH_CHATS:
-                        await HandleSearchChats(clientInfo, jsonDoc, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.SEARCH_USERS:
-                        await HandleSearchUsers(clientInfo, jsonDoc, userService);
-                        break;
-
-                    case WebSocketMessageTypes.GLOBAL_SEARCH:
-                        await HandleGlobalSearch(clientInfo, jsonDoc, userService, chatService, serviceProvider);
-                        break;
-
-                    case WebSocketMessageTypes.GET_UNREAD_SUMMARY:
-                        await HandleGetUnreadSummaryAsync(clientInfo, serviceProvider);
-                        break;
-
-                    default:
-                        ConsoleWrite($"Неизвестный тип от {clientInfo.Nickname}: {messageType}", "ERROR", ConsoleColor.Yellow);
-                        await SendErrorResponseAsync(clientInfo.Socket, $"Неизвестный тип сообщения: {messageType}");
-                        break;
+                    case WebSocketMessageTypes.TEXT_MESSAGE: await HandleTextMessage(clientInfo, jsonDoc, messageService, serviceProvider); break;
+                    case WebSocketMessageTypes.CREATE_CHAT_AND_INVITE: await HandleCreateChatAndInvite(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.SELECT_CHAT: await HandleSelectChat(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.GET_CHATS: await HandleGetChats(clientInfo, chatService); break;
+                    case WebSocketMessageTypes.GET_HISTORY: await HandleGetHistory(clientInfo, messageService); break;
+                    case WebSocketMessageTypes.GET_USERS: await HandleGetUsersAsync(clientInfo, userService); break;
+                    case WebSocketMessageTypes.AUTH: await HandleAuthCommand(clientInfo, jsonDoc, userService, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.CREATE_CHAT: await HandleCreateChat(clientInfo, jsonDoc, chatService); break;
+                    case WebSocketMessageTypes.CREATE_CHAT_WITH_USER: await HandleCreateChatWithUser(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.CREATE_PRIVATE_CHAT: await HandleCreatePrivateChat(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.JOIN_CHAT: await HandleJoinChat(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.LEAVE_CHAT: await HandleLeaveChat(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.UPDATE_PROFILE: await HandleUpdateProfile(clientInfo, jsonDoc, userService, serviceProvider); break;
+                    case WebSocketMessageTypes.MARK_AS_READ: await HandleMarkAsRead(clientInfo, jsonDoc, messageService); break;
+                    case WebSocketMessageTypes.GET_CHAT_USERS: await HandleGetChatUsers(clientInfo, jsonDoc, chatService); break;
+                    case WebSocketMessageTypes.UPDATE_USER_ROLE: await HandleUpdateUserRole(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.UPLOAD_AVATAR: await HandleUploadAvatar(clientInfo, jsonDoc, userService, serviceProvider); break;
+                    case WebSocketMessageTypes.UPDATE_STATUS: await HandleUpdateStatus(clientInfo, jsonDoc, userService, serviceProvider); break;
+                    case WebSocketMessageTypes.MARK_CHAT_AS_READ: await HandleMarkChatAsRead(clientInfo, jsonDoc, messageService, serviceProvider); break;
+                    case WebSocketMessageTypes.MARK_MULTIPLE_READ: await HandleMarkMultipleMessagesRead(clientInfo, jsonDoc, messageService, serviceProvider); break;
+                    case WebSocketMessageTypes.SEARCH_CHATS: await HandleSearchChats(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.SEARCH_USERS: await HandleSearchUsers(clientInfo, jsonDoc, userService); break;
+                    case WebSocketMessageTypes.GLOBAL_SEARCH: await HandleGlobalSearch(clientInfo, jsonDoc, userService, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.GET_UNREAD_SUMMARY: await HandleGetUnreadSummaryAsync(clientInfo, serviceProvider); break;
+                    case WebSocketMessageTypes.ADD_USER_TO_CHAT: await HandleAddUserToChat(clientInfo, jsonDoc, chatService, serviceProvider); break;
+                    case WebSocketMessageTypes.DELETE_MESSAGE: await HandleDeleteMessage(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_GET_USERS: await HandleAdminGetUsers(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_CREATE_USER: await HandleAdminCreateUser(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_UPDATE_USER: await HandleAdminUpdateUser(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_GET_USER_CHATS: await HandleAdminGetUserChats(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_GET_ROLES: await HandleAdminGetRoles(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_GET_ROLES_TREE: await HandleAdminGetRolesTree(clientInfo, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_CREATE_ROLE: await HandleAdminCreateRole(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_MOVE_ROLE: await HandleAdminMoveRole(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.EDIT_MESSAGE: await HandleEditMessage(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.RESTORE_MESSAGE: await HandleRestoreMessage(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_BAN_USER: await HandleAdminBanUser(clientInfo, jsonDoc, serviceProvider); break;
+                    case WebSocketMessageTypes.ADMIN_KICK_USER_FROM_CHAT: await HandleAdminKickUserFromChat(clientInfo, jsonDoc, serviceProvider); break;
+                    default: await SendErrorResponseAsync(clientInfo.Socket, $"Неизвестный тип сообщения: {messageType}"); break;
                 }
             }
-            else
+            else { await HandleSimpleTextMessage(clientInfo, messageData, messageService, serviceProvider); }
+        }
+        catch (JsonException) { await HandleSimpleTextMessage(clientInfo, messageData, messageService, serviceProvider); }
+    }
+
+    private static async Task HandleAdminBanUser(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+        var root = jsonDoc.RootElement;
+        int userId = root.GetProperty("userId").GetInt32();
+        bool actived = root.GetProperty("actived").GetBoolean();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        var user = await context.Users.FindAsync(userId);
+        if (user == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
+            return;
+        }
+        user.Actived = actived;
+        user.DateOfLastActivity = DateTime.Now;
+        await context.SaveChangesAsync();
+
+        // Если пользователь заблокирован – удаляем его из всех чатов
+        if (!actived)
+        {
+            var chatService = scope.ServiceProvider.GetRequiredService<ChatService>();
+            await chatService.KickUserFromAllChatsAsync(userId);
+        }
+
+        // Если пользователь онлайн и его блокируют – отключаем
+        if (!actived && UserConnectionMap.TryGetValue(userId, out var connId) && ConnectedClients.TryGetValue(connId, out var targetClient))
+        {
+            var banMessage = new { type = "ACCOUNT_BANNED", message = "Ваш аккаунт заблокирован администратором" };
+            await SendResponseAsync(targetClient.Socket, JsonSerializer.Serialize(banMessage, JsonOptions));
+            _ = targetClient.Socket.CloseAsync(WebSocketCloseStatus.PolicyViolation, "Account banned", CancellationToken.None);
+        }
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USER_BANNED,
+            userId = userId,
+            actived = actived
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminKickUserFromChat(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+        var root = jsonDoc.RootElement;
+        int userId = root.GetProperty("userId").GetInt32();
+        int chatId = root.GetProperty("chatId").GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        var chatService = scope.ServiceProvider.GetRequiredService<ChatService>();
+
+        var success = await chatService.RemoveUserFromChatAsync(userId, chatId);
+        if (!success)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось исключить пользователя");
+            return;
+        }
+
+        // Уведомить исключённого пользователя, если онлайн
+        if (UserConnectionMap.TryGetValue(userId, out var connId) && ConnectedClients.TryGetValue(connId, out var targetClient))
+        {
+            var notification = new
             {
-                await HandleSimpleTextMessage(clientInfo, messageData, messageService, serviceProvider);
+                type = ResponseMessageTypes.LEFT_CHAT,
+                chatId = chatId,
+                message = "Вы были исключены из чата администратором"
+            };
+            await SendResponseAsync(targetClient.Socket, JsonSerializer.Serialize(notification, JsonOptions));
+            // Обновить его список чатов
+            await SendChatsListAsync(targetClient, await chatService.GetUserChatsAsync(userId));
+        }
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USER_KICKED,
+            userId = userId,
+            chatId = chatId
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminGetRolesTree(ClientInfo clientInfo, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+        using var scope = serviceProvider.CreateScope();
+        var roleService = scope.ServiceProvider.GetRequiredService<RoleService>();
+        var tree = await roleService.GetRoleTreeAsync();
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_ROLES_TREE,
+            roles = tree.Select(r => new { r.Id, r.Name, ParentId = r.ParentId, r.Depth })
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminCreateRole(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+        var root = jsonDoc.RootElement;
+        var parentId = root.GetProperty("parentId").GetInt32();
+        var roleName = root.GetProperty("roleName").GetString();
+        var description = root.TryGetProperty("description", out var d) ? d.GetString() : null;
+        using var scope = serviceProvider.CreateScope();
+        var roleService = scope.ServiceProvider.GetRequiredService<RoleService>();
+        int newId = await roleService.CreateChildRoleAsync(parentId, roleName, description);
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_ROLE_CREATED,
+            newRoleId = newId,
+            parentId = parentId,
+            roleName = roleName
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminMoveRole(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+        var root = jsonDoc.RootElement;
+        var movingRoleId = root.GetProperty("movingRoleId").GetInt32();
+        var newParentRoleId = root.GetProperty("newParentRoleId").GetInt32();
+        using var scope = serviceProvider.CreateScope();
+        var roleService = scope.ServiceProvider.GetRequiredService<RoleService>();
+        await roleService.MoveRoleSubtreeAsync(movingRoleId, newParentRoleId);
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_ROLE_MOVED,
+            movingRoleId = movingRoleId,
+            newParentRoleId = newParentRoleId
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleEditMessage(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (clientInfo.User == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
+            return;
+        }
+
+        var root = jsonDoc.RootElement;
+        if (!root.TryGetProperty("messageId", out var msgIdElem) ||
+            !root.TryGetProperty("chatId", out var chatIdElem) ||
+            !root.TryGetProperty("newContent", out var contentElem))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не указаны messageId, chatId или newContent");
+            return;
+        }
+
+        int messageId = msgIdElem.GetInt32();
+        int chatId = chatIdElem.GetInt32();
+        string newContent = contentElem.GetString() ?? "";
+
+        using var scope = serviceProvider.CreateScope();
+        var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        // Проверяем, что пользователь является автором сообщения (или администратор)
+        var messageEntry = await context.MessageUserInChats
+            .FirstOrDefaultAsync(m => m.IdMessage == messageId && m.IdChat == chatId);
+
+        if (messageEntry == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Сообщение не найдено");
+            return;
+        }
+
+        bool isAdmin = clientInfo.User.RoleId == 1;
+        if (messageEntry.IdUser != clientInfo.User.Id && !isAdmin)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Недостаточно прав для редактирования");
+            return;
+        }
+
+        var updatedMessage = await messageService.UpdateMessageAsync(messageId, chatId, messageEntry.IdUser, newContent);
+        if (updatedMessage == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось обновить сообщение");
+            return;
+        }
+
+        // Формируем объект для рассылки (аналогично NEW_MESSAGE)
+        var messageObject = new
+        {
+            type = ResponseMessageTypes.MESSAGE_UPDATED,
+            message = new
+            {
+                idMessage = updatedMessage.IdMessage,
+                idChat = updatedMessage.IdChat,
+                idUser = updatedMessage.IdUser,
+                message = updatedMessage.IdMessageNavigation != null ? new
+                {
+                    id = updatedMessage.IdMessageNavigation.Id,
+                    data = updatedMessage.IdMessageNavigation.Data,
+                    fileId = updatedMessage.IdMessageNavigation.FileId
+                } : null,
+                dateAndTime = updatedMessage.DateAndTime,
+                isDeleted = updatedMessage.IsDeleted,
+                isRead = updatedMessage.IsRead,
+                isUpdate = updatedMessage.IsUpdate,
+                idMessagesReferred = updatedMessage.IdMessagesReferred,
+                user = updatedMessage.IdUserNavigation != null ? new
+                {
+                    id = updatedMessage.IdUserNavigation.Id,
+                    login = updatedMessage.IdUserNavigation.Login,
+                    name = updatedMessage.IdUserNavigation.Name,
+                    surname = updatedMessage.IdUserNavigation.Surname,
+                    secondSurname = updatedMessage.IdUserNavigation.SecondSurname,
+                    avatarImageId = updatedMessage.IdUserNavigation.AvatarImageId
+                } : null
+            }
+        };
+
+        // Рассылаем всем участникам чата
+        await BroadcastToChatParticipantsAsync(chatId, messageObject, serviceProvider);
+
+        // Подтверждение отправителю
+        var response = new
+        {
+            type = "EDIT_MESSAGE_RESPONSE",
+            messageId,
+            status = "OK"
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleRestoreMessage(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+
+        if (clientInfo.User == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
+            return;
+        }
+
+        // Только администратор (роль 1) может восстанавливать
+        if (clientInfo.User.RoleId != 1)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Недостаточно прав");
+            return;
+        }
+
+        var root = jsonDoc.RootElement;
+        if (!root.TryGetProperty("messageId", out var msgIdElement))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не указан messageId");
+            return;
+        }
+
+        int messageId = msgIdElement.GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
+
+        // Находим все записи MessageUserInChat для этого сообщения (в разных чатах, если такое возможно)
+        var entries = await context.MessageUserInChats
+            .Where(m => m.IdMessage == messageId)
+            .ToListAsync();
+
+        if (!entries.Any())
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Сообщение не найдено");
+            return;
+        }
+
+        // Проверяем, что сообщение действительно удалено
+        if (entries.All(e => !e.IsDeleted))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Сообщение не является удалённым");
+            return;
+        }
+
+        // Восстанавливаем: IsDeleted = false
+        foreach (var entry in entries)
+        {
+            entry.IsDeleted = false;
+        }
+        await context.SaveChangesAsync();
+
+        // Определяем chatId для уведомления (берём из первой записи, обычно оно одно)
+        int chatId = entries.First().IdChat;
+
+        // Загружаем полное сообщение со всеми связями (аналогично NEW_MESSAGE)
+        var fullMessage = await messageService.GetMessageWithDetailsAsync(messageId, chatId);
+        if (fullMessage == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось загрузить восстановленное сообщение");
+            return;
+        }
+
+        // Формируем объект для рассылки (полностью аналогичный NEW_MESSAGE)
+        var messageObject = new
+        {
+            type = "MESSAGE_RESTORED",
+            message = new
+            {
+                idMessage = fullMessage.IdMessage,
+                idChat = fullMessage.IdChat,
+                idUser = fullMessage.IdUser,
+                message = fullMessage.IdMessageNavigation != null ? new
+                {
+                    id = fullMessage.IdMessageNavigation.Id,
+                    data = fullMessage.IdMessageNavigation.Data,
+                    fileId = fullMessage.IdMessageNavigation.FileId
+                } : null,
+                dateAndTime = fullMessage.DateAndTime,
+                isDeleted = fullMessage.IsDeleted, // теперь false
+                isRead = fullMessage.IsRead,
+                isUpdate = fullMessage.IsUpdate,
+                idMessagesReferred = fullMessage.IdMessagesReferred,
+                user = fullMessage.IdUserNavigation != null ? new
+                {
+                    id = fullMessage.IdUserNavigation.Id,
+                    login = fullMessage.IdUserNavigation.Login,
+                    name = fullMessage.IdUserNavigation.Name,
+                    surname = fullMessage.IdUserNavigation.Surname,
+                    secondSurname = fullMessage.IdUserNavigation.SecondSurname,
+                    avatarImageId = fullMessage.IdUserNavigation.AvatarImageId
+                } : null
+            }
+        };
+
+        // Рассылаем всем участникам чата
+        await BroadcastToChatParticipantsAsync(chatId, messageObject, serviceProvider);
+
+        // Подтверждение восстановившему
+        var response = new
+        {
+            type = "RESTORE_MESSAGE_RESPONSE",
+            messageId,
+            status = "OK"
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminGetRoles(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        var roles = await context.UserRoleInCompany
+            .Where(r => r.IsActive)
+            .Select(r => new { r.Id, r.RoleName })
+            .ToListAsync();
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_ROLES_LIST,
+            roles
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminGetUserChats(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+
+        var root = jsonDoc.RootElement;
+        var targetUserId = root.GetProperty("userId").GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        var chats = await context.UserInChats
+            .Where(uc => uc.UserId == targetUserId && uc.DateRelease == null)
+            .Include(uc => uc.Chat)
+                .ThenInclude(c => c.ChatType)
+            .Select(uc => new
+            {
+                chatId = uc.Chat.Id,
+                chatName = uc.Chat.Name,
+                chatTypeName = uc.Chat.ChatType.Name,
+                role = uc.NameRole,
+                dateOfEntry = uc.DateOfEntry
+            })
+            .ToListAsync();
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USER_CHATS,
+            userId = targetUserId,
+            chats
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminUpdateUser(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+
+        var root = jsonDoc.RootElement;
+        var userId = root.GetProperty("userId").GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        var user = await context.Users.FindAsync(userId);
+        if (user == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
+            return;
+        }
+
+        if (root.TryGetProperty("login", out var login)) user.Login = login.GetString();
+        if (root.TryGetProperty("password", out var password)) user.Password = password.GetString();
+        if (root.TryGetProperty("name", out var name)) user.Name = name.GetString();
+        if (root.TryGetProperty("surname", out var surname)) user.Surname = surname.GetString();
+        if (root.TryGetProperty("secondSurname", out var ss)) user.SecondSurname = ss.GetString();
+        if (root.TryGetProperty("roleId", out var roleId)) user.RoleId = roleId.GetInt32();
+        if (root.TryGetProperty("actived", out var activedElem))
+            user.Actived = activedElem.GetBoolean();
+        if (root.TryGetProperty("avatarImageId", out var avatarElem) && avatarElem.ValueKind != JsonValueKind.Null)
+            user.AvatarImageId = avatarElem.GetInt32();
+        else if (root.TryGetProperty("avatarImageId", out var nullAvatar) && nullAvatar.ValueKind == JsonValueKind.Null)
+            user.AvatarImageId = null;
+        await context.SaveChangesAsync();
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USER_UPDATED,
+            userId,
+            message = "Данные обновлены"
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminCreateUser(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+
+        var root = jsonDoc.RootElement;
+        var login = root.GetProperty("login").GetString();
+        var password = root.GetProperty("password").GetString();
+        var name = root.GetProperty("name").GetString();
+        var surname = root.GetProperty("surname").GetString();
+        var secondSurname = root.GetProperty("secondSurname").GetString();
+        var roleId = root.GetProperty("roleId").GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        var existing = await context.Users.FirstOrDefaultAsync(u => u.Login == login);
+        if (existing != null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Пользователь с таким логином уже существует");
+            return;
+        }
+
+        var user = new User
+        {
+            Login = login,
+            Password = password,
+            Name = name,
+            Surname = surname,
+            SecondSurname = secondSurname,
+            RoleId = roleId,
+            CreateDate = DateOnly.FromDateTime(DateTime.Now),
+            DateOfLastActivity = DateTime.Now,
+            Status = false
+        };
+        context.Users.Add(user);
+        await context.SaveChangesAsync();
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USER_CREATED,
+            userId = user.Id,
+            message = "Пользователь создан"
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task HandleAdminGetUsers(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (!await EnsureAdminAsync(clientInfo)) return;
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        var users = await context.Users
+            .Include(u => u.Role)
+            .OrderBy(u => u.Id)
+            .ToListAsync();
+
+        var response = new
+        {
+            type = ResponseMessageTypes.ADMIN_USERS_LIST,
+            users = users.Select(u => new
+            {
+                id = u.Id,
+                login = u.Login,
+                password = u.Password,
+                name = u.Name,
+                surname = u.Surname,
+                secondSurname = u.SecondSurname,
+                roleId = u.RoleId,
+                roleName = u.Role?.RoleName,
+                dateOfLastActivity = u.DateOfLastActivity,
+                status = IsUserOnline(u.Id),
+                actived = u.Actived,
+                avatarImageId = u.AvatarImageId
+            })
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+    private static async Task<bool> EnsureAdminAsync(ClientInfo clientInfo)
+    {
+        if (clientInfo.User == null || clientInfo.User.RoleId != 1)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Недостаточно прав (требуется роль администратора)");
+            return false;
+        }
+        return true;
+    }
+
+    private static async Task HandleDeleteMessage(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
+    {
+        if (clientInfo.User == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
+            return;
+        }
+
+        var root = jsonDoc.RootElement;
+        if (!root.TryGetProperty("messageId", out var msgIdElement))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Не указан messageId");
+            return;
+        }
+
+        int messageId = msgIdElement.GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        // Находим запись в MessageUserInChat (сообщение принадлежит конкретному пользователю)
+        var messageEntry = await context.MessageUserInChats
+            .FirstOrDefaultAsync(m => m.IdMessage == messageId && m.IdUser == clientInfo.User.Id);
+
+        bool isAdmin = clientInfo.User.RoleId == 1; // или проверка через NameRole "Administrator"
+        if (!isAdmin && messageEntry == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Сообщение не найдено или недостаточно прав");
+            return;
+        }
+
+        if (isAdmin)
+        {
+            // Администратор может удалить все записи этого сообщения в разных чатах (если они есть)
+            var allEntries = await context.MessageUserInChats
+                .Where(m => m.IdMessage == messageId)
+                .ToListAsync();
+            foreach (var entry in allEntries)
+            {
+                entry.IsDeleted = true;
             }
         }
-        catch (JsonException)
+        else
         {
-            await HandleSimpleTextMessage(clientInfo, messageData, messageService, serviceProvider);
+            messageEntry.IsDeleted = true;
         }
+
+        await context.SaveChangesAsync();
+
+        // Определяем chatId для уведомления
+        int? chatId = messageEntry?.IdChat ??
+                      (await context.MessageUserInChats.FirstOrDefaultAsync(m => m.IdMessage == messageId))?.IdChat;
+
+        if (chatId.HasValue)
+        {
+            var notify = new
+            {
+                type = "MESSAGE_DELETED",
+                messageId = messageId,
+                chatId = chatId.Value,
+                deletedBy = clientInfo.User.Id,
+                isAdmin = isAdmin
+            };
+            await BroadcastToChatParticipantsAsync(chatId.Value, notify, serviceProvider, new[] { clientInfo.User.Id });
+        }
+
+        var response = new { type = "DELETE_MESSAGE_RESPONSE", messageId = messageId, status = "OK" };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
     }
+
+    private static async Task HandleUploadAvatar(ClientInfo clientInfo, JsonDocument jsonDoc,
+        UserService userService, IServiceProvider serviceProvider)
+    {
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
+        var root = jsonDoc.RootElement;
+        int? avatarImageId = null;
+        if (root.TryGetProperty("avatarImageId", out var avatarElement) && avatarElement.ValueKind != JsonValueKind.Null)
+        {
+            avatarImageId = avatarElement.GetInt32();
+        }
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+        try
+        {
+            var user = await context.Users.FindAsync(clientInfo.User.Id);
+            if (user == null) { await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден"); return; }
+
+            user.AvatarImageId = avatarImageId;
+            user.DateOfLastActivity = DateTime.Now;
+            await context.SaveChangesAsync();
+            clientInfo.User = user;
+
+            ConsoleWrite($"{user.Login} обновил аватар", "USER", ConsoleColor.Cyan);
+            var response = new
+            {
+                Type = ResponseMessageTypes.AVATAR_UPLOADED,
+                AvatarImageId = avatarImageId,
+                Message = "Аватар успешно обновлен"
+            };
+            await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+            await BroadcastUserProfileUpdateAsync(user.Id, new { AvatarImageId = avatarImageId });
+        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось загрузить аватар"); }
+    }
+
 
     private static async Task HandleCreateChatAndInvite(ClientInfo clientInfo, JsonDocument jsonDoc,
         ChatService chatService, IServiceProvider serviceProvider)
@@ -789,9 +1294,9 @@ public static class WebSocketServer
         {
             // Проверяем существование приглашенного пользователя
             var invitedUser = await context.Users.FindAsync(invitedUserId);
-            if (invitedUser == null)
+            if (invitedUser == null || !invitedUser.Actived)
             {
-                await SendErrorResponseAsync(clientInfo.Socket, "Приглашенный пользователь не найден");
+                await SendErrorResponseAsync(clientInfo.Socket, "Приглашенный пользователь не найден или заблокирован");
                 return;
             }
 
@@ -876,6 +1381,7 @@ public static class WebSocketServer
                 {
                     chat.Id,
                     chat.Name,
+                    chat.Description,   // добавить
                     chat.ChatTypeId,
                     chat.CreateDate
                 },
@@ -983,9 +1489,9 @@ public static class WebSocketServer
 
             // 2. Добавляем приглашенного пользователя
             var invitedUser = await context.Users.FindAsync(invitedUserId);
-            if (invitedUser == null)
+            if (invitedUser == null || !invitedUser.Actived)
             {
-                await SendErrorResponseAsync(clientInfo.Socket, "Приглашенный пользователь не найден");
+                await SendErrorResponseAsync(clientInfo.Socket, "Приглашенный пользователь не найден или заблокирован");
                 return;
             }
 
@@ -1009,6 +1515,7 @@ public static class WebSocketServer
                     chat.Id,
                     chat.Name,
                     chat.ChatTypeId,
+                    chat.Description,
                     chat.CreateDate
                 },
                 InvitedUser = new
@@ -1073,11 +1580,16 @@ public static class WebSocketServer
         var existingUser = await userService.GetUserByLoginAsync(login);
         if (existingUser == null)
         {
-            ConsoleWrite($"Пользователь не найден: {login}", "AUTH", ConsoleColor.Red);
             await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
             return;
         }
-
+        ConsoleWrite($"Активность: {existingUser.Actived}");
+        if (existingUser.Actived == false)
+        {
+            
+            await SendErrorResponseAsync(clientInfo.Socket, "Ваш аккаунт заблокирован. Обратитесь к администратору.");
+            return;
+        }
         if (existingUser.Password != password)
         {
             ConsoleWrite($"Неверный пароль для {login}", "AUTH", ConsoleColor.Red);
@@ -1110,7 +1622,16 @@ public static class WebSocketServer
         await BroadcastSystemMessageAsync($"{existingUser.Name} {existingUser.Surname} присоединился к чату!");
         await BroadcastUserStatusChangeAsync(existingUser.Id, true);
 
-        await LoadUserChatsAsync(clientInfo, userService, chatService);
+        if (clientInfo.User?.RoleId == 1) // Администратор
+        {
+            var allChats = await chatService.GetAllChatsAsync();
+            clientInfo.JoinedChats = allChats.Select(c => c.Id).ToList();
+            await SendChatsListAsync(clientInfo, allChats);
+        }
+        else
+        {
+            await LoadUserChatsAsync(clientInfo, userService, chatService);
+        }
     }
 
     private static async Task HandleCreateChat(ClientInfo clientInfo, JsonDocument jsonDoc, ChatService chatService)
@@ -1141,6 +1662,7 @@ public static class WebSocketServer
                     chat.Id,
                     chat.Name,
                     chat.ChatTypeId,
+                    chat.Description,
                     chat.CreateDate,
                     IsCreator = true,
                     Role = "Administrator"
@@ -1178,9 +1700,9 @@ public static class WebSocketServer
             var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
 
             var targetUser = await context.Users.FindAsync(targetUserId);
-            if (targetUser == null)
+            if (targetUser == null || !targetUser.Actived)
             {
-                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
+                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден или заблокирован");
                 return;
             }
 
@@ -1196,15 +1718,60 @@ public static class WebSocketServer
 
             if (existingChat != null)
             {
+                // 1. Восстанавливаем членство текущего пользователя
+                var userMembership = await context.UserInChats
+                    .FirstOrDefaultAsync(uc => uc.UserId == clientInfo.User.Id && uc.ChatId == existingChat.Id);
+
+                if (userMembership == null)
+                {
+                    // Пользователь никогда не был в этом чате – добавляем (на всякий случай)
+                    await chatService.AddUserToChatAsync(clientInfo.User.Id, existingChat.Id);
+                }
+                else if (userMembership.DateRelease != null)
+                {
+                    // Пользователь покидал чат – восстанавливаем
+                    userMembership.DateRelease = null;
+                    userMembership.DateOfEntry = DateTime.Now;
+                    await context.SaveChangesAsync();
+                    ConsoleWrite($"{clientInfo.Nickname} восстановил членство в чате {existingChat.Id}", "CHAT", ConsoleColor.Magenta);
+                }
+
+                // 2. Обновляем локальные данные клиента
+                if (!clientInfo.JoinedChats.Contains(existingChat.Id))
+                    clientInfo.JoinedChats.Add(existingChat.Id);
+
                 clientInfo.CurrentChatId = existingChat.Id;
+
+                // 3. Отправляем ответ клиенту
                 var response = new
                 {
                     Type = ResponseMessageTypes.CHAT_SELECTED,
                     ChatId = existingChat.Id,
                     ChatName = existingChat.Name,
-                    Message = $"Приватный чат с {targetUser.Name} уже существует"
+                    Message = $"Приватный чат с {targetUser.Name} уже существует. Вы восстановили участие в нём."
                 };
                 await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+
+                // 4. Отправляем обновлённый список чатов, чтобы клиент сразу увидел чат
+                var chats = await chatService.GetUserChatsAsync(clientInfo.User.Id);
+                await SendChatsListAsync(clientInfo, chats);
+
+                // 5. (Опционально) Уведомляем второго участника, если он онлайн
+                var otherClient = ConnectedClients.Values.FirstOrDefault(c => c.User?.Id == targetUserId);
+                if (otherClient != null)
+                {
+                    // Второй участник уже состоит в чате (его DateRelease должен быть null)
+                    // Можно отправить ему уведомление о том, что пользователь вернулся в чат
+                    var notification = new
+                    {
+                        Type = ResponseMessageTypes.SYSTEM_MESSAGE,
+                        ChatId = existingChat.Id,
+                        Message = $"{clientInfo.User.Name} вернулся в чат",
+                        Timestamp = DateTime.Now
+                    };
+                    await SendResponseAsync(otherClient.Socket, JsonSerializer.Serialize(notification, JsonOptions));
+                }
+
                 return;
             }
 
@@ -1221,6 +1788,7 @@ public static class WebSocketServer
                 {
                     chat.Id,
                     chat.Name,
+                    chat.Description,   // добавить
                     chat.ChatTypeId,
                     chat.CreateDate
                 },
@@ -1280,7 +1848,11 @@ public static class WebSocketServer
             await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
             return;
         }
-
+        if (!clientInfo.User.Actived)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Ваш аккаунт заблокирован. Обратитесь к администратору.");
+            return;
+        }
         var root = jsonDoc.RootElement;
         var chatId = root.GetProperty("chatId").GetInt32();
 
@@ -1336,6 +1908,7 @@ public static class WebSocketServer
                 Type = ResponseMessageTypes.JOINED_CHAT,
                 ChatId = chatId,
                 ChatName = chat.Name,
+                ChatDescription = chat.Description,
                 Message = $"Вы присоединились к чату '{chat.Name}'",
                 IsReturning = existingMembership != null
             };
@@ -1404,46 +1977,29 @@ public static class WebSocketServer
     }
 
     private static async Task HandleUpdateProfile(ClientInfo clientInfo, JsonDocument jsonDoc,
-    UserService userService, IServiceProvider serviceProvider)
+           UserService userService, IServiceProvider serviceProvider)
     {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
 
         var root = jsonDoc.RootElement;
-
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
 
         try
         {
             var user = await context.Users.FindAsync(clientInfo.User.Id);
-            if (user == null)
-            {
-                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
-                return;
-            }
+            if (user == null) { await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден"); return; }
 
-            if (root.TryGetProperty("name", out var nameElement))
-                user.Name = nameElement.GetString();
-
-            if (root.TryGetProperty("surname", out var surnameElement))
-                user.Surname = surnameElement.GetString();
-
-            if (root.TryGetProperty("secondSurname", out var secondSurnameElement))
-                user.SecondSurname = secondSurnameElement.GetString();
-
-            if (root.TryGetProperty("urlAvatar", out var avatarElement))
-                user.UrlAvatar = avatarElement.GetString();
-
-            if (root.TryGetProperty("statusId", out var statusElement))
-                user.StatusId = statusElement.GetInt32();
+            if (root.TryGetProperty("name", out var nameElement)) user.Name = nameElement.GetString();
+            if (root.TryGetProperty("surname", out var surnameElement)) user.Surname = surnameElement.GetString();
+            if (root.TryGetProperty("secondSurname", out var secondSurnameElement)) user.SecondSurname = secondSurnameElement.GetString();
+            if (root.TryGetProperty("avatarImageId", out var avatarImageIdElement) && avatarImageIdElement.TryGetInt32(out int avatarId))
+                user.AvatarImageId = avatarId;
+            if (root.TryGetProperty("status", out var statusElement) && statusElement.ValueKind == JsonValueKind.True || statusElement.ValueKind == JsonValueKind.False)
+                user.Status = statusElement.GetBoolean();
 
             user.DateOfLastActivity = DateTime.Now;
             await context.SaveChangesAsync();
-
             clientInfo.User = user;
 
             ConsoleWrite($"{user.Login} обновил профиль", "USER", ConsoleColor.Cyan);
@@ -1459,21 +2015,15 @@ public static class WebSocketServer
                     user.Surname,
                     user.SecondSurname,
                     user.CreateDate,
-                    user.UrlAvatar,
-                    user.StatusId,
+                    user.AvatarImageId,
+                    user.Status,
                     user.DateOfLastActivity
                 },
                 Message = "Профиль успешно обновлен"
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка обновления профиля: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось обновить профиль");
-        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось обновить профиль"); }
     }
 
     private static async Task HandleMarkAsRead(ClientInfo clientInfo, JsonDocument jsonDoc, MessageService messageService)
@@ -1524,7 +2074,7 @@ public static class WebSocketServer
                     MessageText = message.IdMessageNavigation?.Data?.Length > 50
                         ? message.IdMessageNavigation.Data.Substring(0, 50) + "..."
                         : message.IdMessageNavigation?.Data,
-                    OriginalMessageDate = message.IdMessageNavigation?.DateAndTime,
+                    OriginalMessageDate = message.DateAndTime,
                     ReadAt = DateTime.Now,
                     Timestamp = DateTime.Now
                 };
@@ -1559,19 +2109,13 @@ public static class WebSocketServer
 
     private static async Task HandleGetChatUsers(ClientInfo clientInfo, JsonDocument jsonDoc, ChatService chatService)
     {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
-
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
         var root = jsonDoc.RootElement;
         var chatId = root.GetProperty("chatId").GetInt32();
 
         try
         {
             var chatUsers = await chatService.GetChatUsersAsync(chatId);
-
             var response = new
             {
                 Type = ResponseMessageTypes.CHAT_USERS,
@@ -1583,62 +2127,45 @@ public static class WebSocketServer
                     Name = uc.User?.Name,
                     Surname = uc.User?.Surname,
                     SecondSurname = uc.User?.SecondSurname,
-                    UrlAvatar = uc.User?.UrlAvatar,
-                    Role = uc.Role?.Role,
+                    AvatarImageId = uc.User?.AvatarImageId,   // было UrlAvatar
+                    RoleName = uc.NameRole,                    // было Role = uc.Role?.Role
                     DateOfEntry = uc.DateOfEntry,
-                    Status = uc.User?.Status?.Name,
                     IsOnline = IsUserOnline(uc.UserId),
                     LastSeen = uc.User?.DateOfLastActivity
                 })
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-            ConsoleWrite($"{clientInfo.Nickname} запросил список пользователей чата {chatId}", "CHAT", ConsoleColor.DarkCyan);
-
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка получения пользователей чата: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось получить список пользователей чата");
-        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось получить список пользователей чата"); }
     }
 
     private static async Task HandleUpdateUserRole(ClientInfo clientInfo, JsonDocument jsonDoc,
-        ChatService chatService, IServiceProvider serviceProvider)
+            ChatService chatService, IServiceProvider serviceProvider)
     {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
-
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
         var root = jsonDoc.RootElement;
         var targetUserId = root.GetProperty("targetUserId").GetInt32();
         var chatId = root.GetProperty("chatId").GetInt32();
-        var roleName = root.GetProperty("role").GetString();
+        var roleName = root.GetProperty("role").GetString();  // теперь это строка
 
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
 
         try
         {
-            // Проверяем, есть ли у текущего пользователя права администратора в этом чате
+            // Проверяем права текущего пользователя (NameRole == "Administrator")
             var currentUserRole = await context.UserInChats
-                .Include(uc => uc.Role)
                 .FirstOrDefaultAsync(uc => uc.UserId == clientInfo.User.Id && uc.ChatId == chatId && uc.DateRelease == null);
 
-            if (currentUserRole == null || currentUserRole.Role?.Role != "Administrator")
+            if (currentUserRole == null || currentUserRole.NameRole != "Administrator")
             {
                 await SendErrorResponseAsync(clientInfo.Socket, "Недостаточно прав");
                 return;
             }
 
-            var success = await chatService.UpdateUserRoleAsync(targetUserId, chatId, roleName);
-            if (!success)
-            {
-                await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить роль пользователя");
-                return;
-            }
+            // Вызываем обновлённый метод chatService (передаём только roleName)
+            bool success = await chatService.UpdateUserRoleAsync(targetUserId, chatId, roleName);
+            if (!success) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить роль"); return; }
 
             var targetUser = await context.Users.FindAsync(targetUserId);
             ConsoleWrite($"{clientInfo.Nickname} изменил роль {targetUser?.Login} на {roleName}", "CHAT", ConsoleColor.Magenta);
@@ -1651,7 +2178,6 @@ public static class WebSocketServer
                 Role = roleName,
                 Message = $"Роль пользователя изменена на '{roleName}'"
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
 
             var targetClient = ConnectedClients.Values.FirstOrDefault(c => c.User?.Id == targetUserId);
@@ -1664,80 +2190,18 @@ public static class WebSocketServer
                     Role = roleName,
                     Message = $"Ваша роль в чате изменена на '{roleName}'"
                 };
-
                 await SendResponseAsync(targetClient.Socket, JsonSerializer.Serialize(notification, JsonOptions));
             }
-
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка изменения роли: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить роль пользователя");
-        }
-    }
-
-    private static async Task HandleUploadAvatar(ClientInfo clientInfo, JsonDocument jsonDoc,
-    UserService userService, IServiceProvider serviceProvider)
-    {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
-
-        var root = jsonDoc.RootElement;
-        var avatarUrl = root.GetProperty("avatarUrl").GetString();
-
-        using var scope = serviceProvider.CreateScope();
-        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
-        try
-        {
-            var user = await context.Users.FindAsync(clientInfo.User.Id);
-            if (user == null)
-            {
-                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
-                return;
-            }
-
-            user.UrlAvatar = avatarUrl;
-            user.DateOfLastActivity = DateTime.Now;
-            await context.SaveChangesAsync();
-
-            clientInfo.User = user;
-
-            ConsoleWrite($"{user.Login} обновил аватар", "USER", ConsoleColor.Cyan);
-
-            var response = new
-            {
-                Type = ResponseMessageTypes.AVATAR_UPLOADED,
-                AvatarUrl = avatarUrl,
-                Message = "Аватар успешно обновлен"
-            };
-
-            await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-
-            await BroadcastUserProfileUpdateAsync(user.Id, new { AvatarUrl = avatarUrl });
-
-        }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка загрузки аватара: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось загрузить аватар");
-        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить роль"); }
     }
 
     private static async Task HandleUpdateStatus(ClientInfo clientInfo, JsonDocument jsonDoc,
     UserService userService, IServiceProvider serviceProvider)
     {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
-
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
         var root = jsonDoc.RootElement;
-        var statusId = root.GetProperty("statusId").GetInt32();
+        var status = root.GetProperty("status").GetBoolean(); // теперь статус – bool
 
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
@@ -1745,140 +2209,76 @@ public static class WebSocketServer
         try
         {
             var user = await context.Users.FindAsync(clientInfo.User.Id);
-            if (user == null)
-            {
-                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден");
-                return;
-            }
+            if (user == null) { await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден"); return; }
 
-            var status = await context.Statuses.FindAsync(statusId);
-            if (status == null)
-            {
-                await SendErrorResponseAsync(clientInfo.Socket, "Статус не найден");
-                return;
-            }
-
-            user.StatusId = statusId;
+            user.Status = status;
             user.DateOfLastActivity = DateTime.Now;
             await context.SaveChangesAsync();
-
             clientInfo.User = user;
 
-            ConsoleWrite($"{user.Login} изменил статус на {status.Name}", "USER", ConsoleColor.Cyan);
+            ConsoleWrite($"{user.Login} изменил статус на {(status ? "Online" : "Offline")}", "USER", ConsoleColor.Cyan);
 
             var response = new
             {
                 Type = ResponseMessageTypes.STATUS_UPDATED,
-                StatusId = statusId,
-                StatusName = status.Name,
-                Message = $"Статус изменен на '{status.Name}'"
+                Status = status,
+                Message = $"Статус изменён на '{(status ? "Online" : "Offline")}'"
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-
-            await BroadcastUserProfileUpdateAsync(user.Id, new { StatusId = statusId, StatusName = status.Name });
-
+            await BroadcastUserProfileUpdateAsync(user.Id, new { Status = status });
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка изменения статуса: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить статус");
-        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось изменить статус"); }
     }
 
     private static async Task HandleMarkChatAsRead(ClientInfo clientInfo, JsonDocument jsonDoc,
-    MessageService messageService, IServiceProvider serviceProvider)
+            MessageService messageService, IServiceProvider serviceProvider)
     {
-        if (clientInfo.User == null)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
-            return;
-        }
-
-        var root = jsonDoc.RootElement;
-        var chatId = root.GetProperty("chatId").GetInt32();
+        if (clientInfo.User == null) { await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация"); return; }
+        var chatId = jsonDoc.RootElement.GetProperty("chatId").GetInt32();
 
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
         try
         {
-            //  КЛЮЧЕВОЕ ИЗМЕНЕНИЕ: отмечаем как прочитанные ТОЛЬКО чужие сообщения
             var messagesToMark = await context.MessageUserInChats
                 .Include(muc => muc.IdMessageNavigation)
                 .Include(muc => muc.IdUserNavigation)
-                .Where(muc => muc.IdChat == chatId &&
-                             muc.IdUser != clientInfo.User.Id && // ❗ НЕ свои сообщения
-                             muc.IdMessageNavigation.IsRead == false) // ❗ Только непрочитанные
+                .Where(muc => muc.IdChat == chatId && muc.IdUser != clientInfo.User.Id && !muc.IsRead) // теперь IsRead здесь
                 .ToListAsync();
 
             if (!messagesToMark.Any())
             {
-                // Отправляем ответ даже если нечего отмечать
-                var response = new
-                {
-                    Type = ResponseMessageTypes.CHAT_MARKED_AS_READ,
-                    ChatId = chatId,
-                    Message = "Нет непрочитанных сообщений от других пользователей",
-                    MarkedCount = 0,
-                    ReadAt = DateTime.Now
-                };
-
-                await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+                var emptyResp = new { Type = ResponseMessageTypes.CHAT_MARKED_AS_READ, ChatId = chatId, Message = "Нет непрочитанных сообщений", MarkedCount = 0, ReadAt = DateTime.Now };
+                await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(emptyResp, JsonOptions));
                 return;
             }
 
-            // Отмечаем сообщения как прочитанные
-            foreach (var messageUserInChat in messagesToMark)
-            {
-                if (messageUserInChat.IdMessageNavigation != null)
-                {
-                    messageUserInChat.IdMessageNavigation.IsRead = true;
-                }
-            }
-
+            foreach (var msg in messagesToMark) msg.IsRead = true;
             await context.SaveChangesAsync();
 
-            // Обновляем локальный счетчик непрочитанных для пользователя
             if (UserUnreadMessages.ContainsKey(clientInfo.User.Id))
-            {
-                foreach (var msg in messagesToMark)
-                {
-                    UserUnreadMessages[clientInfo.User.Id].Remove(msg.IdMessage);
-                }
-            }
+                foreach (var msg in messagesToMark) UserUnreadMessages[clientInfo.User.Id].Remove(msg.IdMessage);
 
-            ConsoleWrite($"{clientInfo.Nickname} отметил {messagesToMark.Count} чужих сообщений в чате {chatId} как прочитанные",
-                "MESSAGE", ConsoleColor.DarkGray);
+            ConsoleWrite($"{clientInfo.Nickname} отметил {messagesToMark.Count} сообщений как прочитанные", "MESSAGE", ConsoleColor.DarkGray);
 
-            // Подтверждение для того, кто отметил сообщения
             var confirmation = new
             {
                 Type = ResponseMessageTypes.CHAT_MARKED_AS_READ,
                 ChatId = chatId,
-                Message = "Сообщения от других пользователей отмечены как прочитанные",
+                Message = "Сообщения отмечены как прочитанные",
                 MarkedCount = messagesToMark.Count,
                 ReadAt = DateTime.Now
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(confirmation, JsonOptions));
 
-            //  Группируем сообщения по авторам для отправки уведомлений
-            var messagesByAuthor = messagesToMark
-                .Where(m => m.IdUser != clientInfo.User.Id)
-                .GroupBy(m => m.IdUser)
-                .ToDictionary(g => g.Key, g => g.ToList());
-
-            // Отправляем уведомления авторам
+            var messagesByAuthor = messagesToMark.Where(m => m.IdUser != clientInfo.User.Id).GroupBy(m => m.IdUser).ToDictionary(g => g.Key, g => g.ToList());
             foreach (var authorGroup in messagesByAuthor)
             {
                 var authorId = authorGroup.Key;
                 var authorMessages = authorGroup.Value;
-
-                // Проверяем, онлайн ли автор
                 if (IsUserOnline(authorId))
                 {
-                    var authorNotification = new
+                    var notification = new
                     {
                         Type = ResponseMessageTypes.MESSAGES_BATCH_READ,
                         ChatId = chatId,
@@ -1890,37 +2290,13 @@ public static class WebSocketServer
                         Timestamp = DateTime.Now,
                         MessageCount = authorMessages.Count
                     };
-
-                    // Отправляем уведомление автору
-                    if (UserConnectionMap.TryGetValue(authorId, out var authorConnectionId))
-                    {
-                        if (ConnectedClients.TryGetValue(authorConnectionId, out var authorClient) &&
-                            authorClient.Socket.State == WebSocketState.Open)
-                        {
-                            await SendResponseAsync(authorClient.Socket,
-                                JsonSerializer.Serialize(authorNotification, JsonOptions));
-
-                            ConsoleWrite($"Автору {authorId} отправлено уведомление о прочтении {authorMessages.Count} сообщений",
-                                "MESSAGE", ConsoleColor.DarkCyan);
-                        }
-                    }
-                }
-                else
-                {
-                    ConsoleWrite($"Автор {authorId} не в сети, уведомления о прочтении не отправлены",
-                        "MESSAGE", ConsoleColor.DarkGray);
+                    if (UserConnectionMap.TryGetValue(authorId, out var connId) && ConnectedClients.TryGetValue(connId, out var authorClient) && authorClient.Socket.State == WebSocketState.Open)
+                        await SendResponseAsync(authorClient.Socket, JsonSerializer.Serialize(notification, JsonOptions));
                 }
             }
-
-            // Обновляем время последнего просмотра чата
             clientInfo.ChatLastSeen[chatId] = DateTime.Now;
-
         }
-        catch (Exception ex)
-        {
-            ConsoleWrite($"Ошибка отметки чата как прочитанного: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось отметить чат как прочитанный");
-        }
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось отметить чат как прочитанный"); }
     }
 
     private static async Task BroadcastToChatParticipantsAsync(int chatId, object message,
@@ -1996,7 +2372,7 @@ public static class WebSocketServer
             var messagesToMark = messages
                 .Where(m => m.IdChat == chatId &&
                            m.IdMessageNavigation != null &&
-                           !m.IdMessageNavigation.IsRead)
+                           !m.IsRead)
                 .ToList();
 
             // Отмечаем все сообщения как прочитанные
@@ -2004,7 +2380,7 @@ public static class WebSocketServer
             {
                 if (message.IdMessageNavigation != null)
                 {
-                    message.IdMessageNavigation.IsRead = true;
+                    message.IsRead = true;
                 }
             }
 
@@ -2083,65 +2459,44 @@ public static class WebSocketServer
     }
 
     private static async Task HandleSimpleTextMessage(ClientInfo clientInfo, string message,
-        MessageService messageService, IServiceProvider serviceProvider)
+        MessageService messageService, IServiceProvider serviceProvider,
+        int? fileId = null, int? referredMessageId = null)
     {
-        if (!clientInfo.CurrentChatId.HasValue || clientInfo.User == null)
+        if (!clientInfo.CurrentChatId.HasValue || clientInfo.User == null) return;
+
+        var savedMessage = await messageService.SendMessageAsync(
+            clientInfo.CurrentChatId.Value,
+            clientInfo.User.Id,
+            message,
+            fileId,
+            referredMessageId);
+
+        if (savedMessage != null)
         {
-            Console.WriteLine($"[Сервер] Клиент {clientInfo.Nickname} пытается отправить сообщение без выбранного чата");
-            return;
-        }
+            using var scope = serviceProvider.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+            var fullMessage = await context.MessageUserInChats
+                .Include(m => m.IdMessageNavigation)
+                .Include(m => m.IdUserNavigation)
+                .FirstOrDefaultAsync(m => m.IdMessage == savedMessage.IdMessage && m.IdChat == savedMessage.IdChat);
 
-        Console.WriteLine($"[Сервер] {clientInfo.Nickname} отправляет сообщение в чат {clientInfo.CurrentChatId}: {message}");
-
-        try
-        {
-            var savedMessage = await messageService.SendMessageAsync(
-                clientInfo.CurrentChatId.Value,
-                clientInfo.User.Id,
-                message);
-
-            if (savedMessage != null)
-            {
-                Console.WriteLine($"[Сервер] Сообщение сохранено в БД: ID={savedMessage.IdMessage}");
-
-                // 🔴 ВАЖНО: загружаем связанные данные перед отправкой
-                using var scope = serviceProvider.CreateScope();
-                var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
-                var fullMessage = await context.MessageUserInChats
-                    .Include(m => m.IdMessageNavigation)
-                    .Include(m => m.IdUserNavigation)
-                    .FirstOrDefaultAsync(m => m.IdMessage == savedMessage.IdMessage && m.IdChat == savedMessage.IdChat);
-
-                if (fullMessage != null)
-                {
-                    await BroadcastNewMessageToAllParticipantsAsync(fullMessage, serviceProvider);
-                }
-                else
-                {
-                    Console.WriteLine($"[Сервер] Не удалось загрузить полное сообщение ID={savedMessage.IdMessage}");
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[Сервер] Ошибка обработки сообщения: {ex.Message}\nStackTrace: {ex.StackTrace}");
+            if (fullMessage != null)
+                await BroadcastNewMessageToAllParticipantsAsync(fullMessage, serviceProvider);
+            else
+                Console.WriteLine($"[Сервер] Не удалось загрузить полное сообщение ID={savedMessage.IdMessage}");
         }
     }
+
     private static async Task BroadcastNewMessageToAllParticipantsAsync(MessageUserInChat messageInChat, IServiceProvider serviceProvider)
     {
         try
         {
             using var scope = serviceProvider.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
-            // Получаем ВСЕХ участников чата
             var participants = await context.UserInChats
                 .Where(uc => uc.ChatId == messageInChat.IdChat && uc.DateRelease == null)
-                .Select(uc => uc.UserId)
-                .ToListAsync();
+                .Select(uc => uc.UserId).ToListAsync();
 
-            // 🔴 ПРОСТАЯ и понятная структура
             var messageObject = new
             {
                 type = "NEW_MESSAGE",
@@ -2154,11 +2509,13 @@ public static class WebSocketServer
                     {
                         id = messageInChat.IdMessageNavigation.Id,
                         data = messageInChat.IdMessageNavigation.Data,
-                        dateAndTime = messageInChat.IdMessageNavigation.DateAndTime,
-                        isDeleted = messageInChat.IdMessageNavigation.IsDeleted,
-                        isUpdate = messageInChat.IdMessageNavigation.IsUpdate,
-                        isRead = messageInChat.IdMessageNavigation.IsRead
+                        fileId = messageInChat.IdMessageNavigation.FileId
                     } : null,
+                    dateAndTime = messageInChat.DateAndTime,
+                    isDeleted = messageInChat.IsDeleted,
+                    isRead = messageInChat.IsRead,
+                    isUpdate = messageInChat.IsUpdate,
+                    idMessagesReferred = messageInChat.IdMessagesReferred,
                     user = messageInChat.IdUserNavigation != null ? new
                     {
                         id = messageInChat.IdUserNavigation.Id,
@@ -2166,7 +2523,7 @@ public static class WebSocketServer
                         name = messageInChat.IdUserNavigation.Name,
                         surname = messageInChat.IdUserNavigation.Surname,
                         secondSurname = messageInChat.IdUserNavigation.SecondSurname,
-                        urlAvatar = messageInChat.IdUserNavigation.UrlAvatar
+                        avatarImageId = messageInChat.IdUserNavigation.AvatarImageId
                     } : null
                 }
             };
@@ -2176,41 +2533,20 @@ public static class WebSocketServer
 
             foreach (var participantId in participants)
             {
-                // Отправляем ВСЕМ участникам, включая отправителя
-                if (UserConnectionMap.TryGetValue(participantId, out var connectionId))
+                if (UserConnectionMap.TryGetValue(participantId, out var connId) &&
+                    ConnectedClients.TryGetValue(connId, out var client) &&
+                    client.Socket.State == WebSocketState.Open)
                 {
-                    if (ConnectedClients.TryGetValue(connectionId, out var client) &&
-                        client.Socket.State == WebSocketState.Open)
-                    {
-                        try
-                        {
-                            await client.Socket.SendAsync(
-                                new ArraySegment<byte>(messageBytes),
-                                WebSocketMessageType.Text,
-                                true,
-                                CancellationToken.None);
-
-                            Console.WriteLine($"[Сервер] Сообщение {messageInChat.IdMessage} отправлено пользователю {participantId}");
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine($"[Сервер] Ошибка отправки пользователю {participantId}: {ex.Message}");
-                        }
-                    }
+                    try { await client.Socket.SendAsync(new ArraySegment<byte>(messageBytes), WebSocketMessageType.Text, true, CancellationToken.None); }
+                    catch { }
                 }
             }
-
-            Console.WriteLine($"[Сервер] Сообщение {messageInChat.IdMessage} отправлено {participants.Count} участникам");
-
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[Сервер] Ошибка рассылки: {ex.Message}");
-        }
+        catch (Exception ex) { Console.WriteLine($"[Сервер] Ошибка рассылки: {ex.Message}"); }
     }
 
     private static async Task SendNewMessageNotificationAsync(ClientInfo client,
-        MessageUserInChat messageInChat, IServiceProvider serviceProvider)
+    MessageUserInChat messageInChat, IServiceProvider serviceProvider)
     {
         try
         {
@@ -2229,10 +2565,11 @@ public static class WebSocketServer
                 SenderId = messageInChat.IdUser,
                 SenderName = sender?.Name ?? "Неизвестно",
                 SenderSurname = sender?.Surname ?? "",
+                SenderAvatar = sender?.AvatarImageId,               // исправлено
                 MessagePreview = messageInChat.IdMessageNavigation?.Data?.Length > 30
                     ? messageInChat.IdMessageNavigation.Data.Substring(0, 30) + "..."
                     : messageInChat.IdMessageNavigation?.Data,
-                Timestamp = messageInChat.IdMessageNavigation?.DateAndTime ?? DateTime.Now,
+                Timestamp = messageInChat.DateAndTime,             // исправлено – теперь прямо в MessageUserInChat
                 UnreadCount = 1
             };
 
@@ -2245,7 +2582,7 @@ public static class WebSocketServer
     }
 
     private static async Task HandleGlobalSearchAsync(ClientInfo clientInfo, JsonDocument jsonDoc,
-        UserService userService, ChatService chatService, IServiceProvider serviceProvider)
+    UserService userService, ChatService chatService, IServiceProvider serviceProvider)
     {
         if (clientInfo.User == null)
         {
@@ -2266,7 +2603,6 @@ public static class WebSocketServer
         {
             var results = new List<GlobalSearchResult>();
 
-            // 1. Поиск чатов по названию (триграммы)
             var allChats = await context.Chats
                 .Include(c => c.ChatType)
                 .Include(c => c.UserInChats)
@@ -2297,7 +2633,6 @@ public static class WebSocketServer
                 }
             }
 
-            // 2. Поиск пользователей (опционально)
             var allUsers = await userService.GetAllUsersAsync();
             foreach (var user in allUsers)
             {
@@ -2319,7 +2654,6 @@ public static class WebSocketServer
                 }
             }
 
-            // Сортировка по похожести
             results = results.OrderByDescending(r => r.Similarity).ToList();
 
             var response = new
@@ -2342,7 +2676,7 @@ public static class WebSocketServer
                         r.User.Login,
                         r.User.Name,
                         r.User.Surname,
-                        r.User.UrlAvatar
+                        AvatarImageId = r.User.AvatarImageId   // исправлено
                     } : null,
                     Chat = r.Chat != null ? new
                     {
@@ -2369,29 +2703,30 @@ public static class WebSocketServer
     {
         var root = jsonDoc.RootElement;
         var message = root.GetProperty("content").GetString();
+        int? fileId = null;
+        if (root.TryGetProperty("fileId", out var fileIdElem) && fileIdElem.ValueKind == JsonValueKind.Number)
+            fileId = fileIdElem.GetInt32();
+
+        int? referredMessageId = null;
+        if (root.TryGetProperty("idMessagesReferred", out var refElem) && refElem.ValueKind == JsonValueKind.Number)
+            referredMessageId = refElem.GetInt32();
+
         var chatId = root.TryGetProperty("chatId", out var chatIdElement)
             ? chatIdElement.GetInt32()
             : clientInfo.CurrentChatId;
 
-        if (!chatId.HasValue)
-        {
-            await SendErrorResponseAsync(clientInfo.Socket, "Не выбран чат");
-            return;
-        }
+        if (!chatId.HasValue) { await SendErrorResponseAsync(clientInfo.Socket, "Не выбран чат"); return; }
+        if (!clientInfo.CurrentChatId.HasValue) clientInfo.CurrentChatId = chatId;
 
-        if (!clientInfo.CurrentChatId.HasValue)
-        {
-            clientInfo.CurrentChatId = chatId;
-        }
-
-        await HandleSimpleTextMessage(clientInfo, message, messageService, serviceProvider);
+        await HandleSimpleTextMessage(clientInfo, message, messageService, serviceProvider, fileId, referredMessageId);
     }
 
     private static async Task HandleSelectChat(ClientInfo clientInfo, JsonDocument jsonDoc, IServiceProvider serviceProvider)
     {
         var chatId = jsonDoc.RootElement.GetProperty("chatId").GetInt32();
 
-        if (!clientInfo.JoinedChats.Contains(chatId))
+        // Разрешаем админу выбрать любой чат, даже если он не в нём
+        if (clientInfo.User?.RoleId != 1 && !clientInfo.JoinedChats.Contains(chatId))
         {
             await SendErrorResponseAsync(clientInfo.Socket, "Вы не состоите в этом чате");
             return;
@@ -2418,12 +2753,8 @@ public static class WebSocketServer
             Type = ResponseMessageTypes.CHAT_SELECTED,
             ChatId = chatId,
             ChatName = chat.Name,
-            ChatType = chat.ChatType != null ? new
-            {
-                chat.ChatType.Id,
-                chat.ChatType.Name,
-                chat.ChatType.Description
-            } : null,
+            Description = chat.Description,   // добавить
+            ChatType = chat.ChatType != null ? new { chat.ChatType.Id, chat.ChatType.Name, chat.ChatType.Description } : null,
             Message = $"Выбран чат: {chat.Name}"
         };
 
@@ -2435,7 +2766,17 @@ public static class WebSocketServer
     {
         ConsoleWrite($"{clientInfo.Nickname} запросил список чатов", "CHAT", ConsoleColor.DarkCyan);
 
-        var chats = await chatService.GetUserChatsAsync(clientInfo.User.Id);
+        List<Chat> chats;
+        if (clientInfo.User?.RoleId == 1) // Администратор
+        {
+            // Получаем все чаты через сервис
+            chats = await chatService.GetAllChatsAsync();
+        }
+        else
+        {
+            chats = await chatService.GetUserChatsAsync(clientInfo.User.Id);
+        }
+
         await SendChatsListAsync(clientInfo, chats);
     }
 
@@ -2444,6 +2785,13 @@ public static class WebSocketServer
         if (!clientInfo.CurrentChatId.HasValue)
         {
             await SendErrorResponseAsync(clientInfo.Socket, "Сначала выберите чат");
+            return;
+        }
+
+        // Дополнительно для неадмина: если он не состоит в чате – отказ
+        if (clientInfo.User?.RoleId != 1 && !clientInfo.JoinedChats.Contains(clientInfo.CurrentChatId.Value))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Вы не состоите в этом чате");
             return;
         }
 
@@ -2465,11 +2813,9 @@ public static class WebSocketServer
     private static async Task HandleGetUsersAsync(ClientInfo clientInfo, UserService userService)
     {
         ConsoleWrite($"{clientInfo.Nickname} запросил список пользователей", "USER", ConsoleColor.DarkCyan);
-
         try
         {
             var users = await userService.GetAllUsersAsync();
-
             var response = new
             {
                 Type = ResponseMessageTypes.USERS_LIST,
@@ -2482,21 +2828,78 @@ public static class WebSocketServer
                     u.SecondSurname,
                     u.CreateDate,
                     u.DateOfLastActivity,
-                    u.UrlAvatar,
-                    Status = u.Status?.Name,
-                    IsOnline = IsUserOnline(u.Id),
-                    LastSeen = u.DateOfLastActivity
+                    AvatarImageId = u.AvatarImageId,
+                    RoleName = u.Role?.RoleName,
+                    Status = IsUserOnline(u.Id)
                 })
             };
-
             await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-            ConsoleWrite($"Список пользователей отправлен {clientInfo.Nickname}", "USER", ConsoleColor.DarkGreen);
         }
-        catch (Exception ex)
+        catch (Exception ex) { await SendErrorResponseAsync(clientInfo.Socket, "Не удалось получить список пользователей"); }
+    }
+
+    private static async Task SendChatsListAsync(ClientInfo clientInfo, List<Chat> chats)
+    {
+var response = new
+{
+    Type = ResponseMessageTypes.CHAT_LIST,
+    Chats = chats.Select(c => new
+    {
+        c.Id,
+        c.Name,
+        c.Description,        // добавить
+        c.ChatTypeId,
+        c.CreateDate,
+        ChatType = c.ChatType != null ? new { c.ChatType.Id, c.ChatType.Name, c.ChatType.Description } : null,
+        IsJoined = clientInfo.JoinedChats.Contains(c.Id),
+        UnreadCount = UserUnreadMessages.ContainsKey(clientInfo.User.Id) ? UserUnreadMessages[clientInfo.User.Id].Count : 0
+    })
+};
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+    }
+
+
+    private static async Task SendMessageHistoryAsync(ClientInfo clientInfo, List<MessageUserInChat> messages)
+    {
+        var response = new
         {
-            ConsoleWrite($"Ошибка списка пользователей: {ex.Message}", "ERROR", ConsoleColor.Red);
-            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось получить список пользователей");
-        }
+            Type = ResponseMessageTypes.MESSAGE_HISTORY,
+            ChatId = clientInfo.CurrentChatId,
+            Messages = messages.Select(m => new
+            {
+                IdMessage = m.IdMessage,
+                IdChat = m.IdChat,
+                IdUser = m.IdUser,
+                Message = m.IdMessageNavigation != null ? new
+                {
+                    m.IdMessageNavigation.Id,
+                    m.IdMessageNavigation.Data,
+                    m.IdMessageNavigation.FileId
+                } : null,
+                DateAndTime = m.DateAndTime,
+                IsDeleted = m.IsDeleted,
+                IsRead = m.IsRead,
+                IsUpdate = m.IsUpdate,
+                IdMessagesReferred = m.IdMessagesReferred,
+                User = m.IdUserNavigation != null ? new
+                {
+                    m.IdUserNavigation.Id,
+                    m.IdUserNavigation.Login,
+                    m.IdUserNavigation.Name,
+                    m.IdUserNavigation.Surname,
+                    m.IdUserNavigation.SecondSurname,
+                    AvatarImageId = m.IdUserNavigation.AvatarImageId
+                } : null,
+                Chat = m.IdChatNavigation != null ? new
+                {
+                    m.IdChatNavigation.Id,
+                    m.IdChatNavigation.Name,
+                    m.IdChatNavigation.ChatTypeId,
+                    m.IdChatNavigation.CreateDate
+                } : null
+            })
+        };
+        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
     }
 
     private static async Task SendUserInfoAsync(WebSocket socket, User user, string message)
@@ -2514,87 +2917,19 @@ public static class WebSocketServer
                 user.SecondSurname,
                 user.CreateDate,
                 user.DateOfLastActivity,
-                user.UrlAvatar,
-                user.StatusId
+                AvatarImageId = user.AvatarImageId,
+                Status = user.Status,
+                RoleId = user.RoleId,
+                RoleName = user.Role?.RoleName
             }
         };
-
         await SendResponseAsync(socket, JsonSerializer.Serialize(response, JsonOptions));
     }
 
-    private static async Task SendChatsListAsync(ClientInfo clientInfo, List<Chat> chats)
-    {
-        var response = new
-        {
-            Type = ResponseMessageTypes.CHAT_LIST,
-            Chats = chats.Select(c => new
-            {
-                c.Id,
-                c.Name,
-                c.ChatTypeId,
-                c.CreateDate,
-                ChatType = c.ChatType != null ? new
-                {
-                    c.ChatType.Id,
-                    c.ChatType.Name,
-                    c.ChatType.Description
-                } : null,
-                IsJoined = clientInfo.JoinedChats.Contains(c.Id),
-                UnreadCount = UserUnreadMessages.ContainsKey(clientInfo.User.Id)
-                    ? UserUnreadMessages[clientInfo.User.Id].Count
-                    : 0
-            })
-        };
-
-        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-    }
-
-    private static async Task SendMessageHistoryAsync(ClientInfo clientInfo, List<MessageUserInChat> messages)
-    {
-        var response = new
-        {
-            Type = ResponseMessageTypes.MESSAGE_HISTORY,
-            ChatId = clientInfo.CurrentChatId,
-            Messages = messages.Select(m => new
-            {
-                IdMessage = m.IdMessage,
-                IdChat = m.IdChat,
-                IdUser = m.IdUser,
-                Message = m.IdMessageNavigation != null ? new
-                {
-                    m.IdMessageNavigation.Id,
-                    m.IdMessageNavigation.Data,
-                    m.IdMessageNavigation.DateAndTime,
-                    m.IdMessageNavigation.IsDeleted,
-                    m.IdMessageNavigation.IsUpdate,
-                    m.IdMessageNavigation.IdMessagesReferred,
-                    m.IdMessageNavigation.IsRead
-                } : null,
-                User = m.IdUserNavigation != null ? new
-                {
-                    m.IdUserNavigation.Id,
-                    m.IdUserNavigation.Login,
-                    m.IdUserNavigation.Name,
-                    m.IdUserNavigation.Surname,
-                    m.IdUserNavigation.SecondSurname,
-                    m.IdUserNavigation.CreateDate,
-                    m.IdUserNavigation.UrlAvatar
-                } : null,
-                Chat = m.IdChatNavigation != null ? new
-                {
-                    m.IdChatNavigation.Id,
-                    m.IdChatNavigation.Name,
-                    m.IdChatNavigation.ChatTypeId,
-                    m.IdChatNavigation.CreateDate
-                } : null
-            })
-        };
-
-        await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
-    }
 
     private static async Task BroadcastNewMessageAsync(MessageUserInChat messageInChat, IServiceProvider serviceProvider)
     {
+        // Формируем объект сообщения, используя поля из MessageUserInChat, а не из IdMessageNavigation
         var messageObject = new
         {
             Type = ResponseMessageTypes.NEW_MESSAGE,
@@ -2607,11 +2942,13 @@ public static class WebSocketServer
                 {
                     messageInChat.IdMessageNavigation.Id,
                     messageInChat.IdMessageNavigation.Data,
-                    messageInChat.IdMessageNavigation.DateAndTime,
-                    messageInChat.IdMessageNavigation.IsDeleted,
-                    messageInChat.IdMessageNavigation.IsUpdate,
-                    messageInChat.IdMessageNavigation.IsRead
+                    messageInChat.IdMessageNavigation.FileId
                 } : null,
+                DateAndTime = messageInChat.DateAndTime,
+                IsDeleted = messageInChat.IsDeleted,
+                IsRead = messageInChat.IsRead,
+                IsUpdate = messageInChat.IsUpdate,
+                IdMessagesReferred = messageInChat.IdMessagesReferred,
                 User = messageInChat.IdUserNavigation != null ? new
                 {
                     messageInChat.IdUserNavigation.Id,
@@ -2619,7 +2956,7 @@ public static class WebSocketServer
                     messageInChat.IdUserNavigation.Name,
                     messageInChat.IdUserNavigation.Surname,
                     messageInChat.IdUserNavigation.SecondSurname,
-                    messageInChat.IdUserNavigation.UrlAvatar
+                    AvatarImageId = messageInChat.IdUserNavigation.AvatarImageId   // исправлено
                 } : null
             }
         };
@@ -2632,10 +2969,7 @@ public static class WebSocketServer
         {
             using var scope = serviceProvider.CreateScope();
             var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
-
-            // Отправитель сразу видит свое сообщение как прочитанное
             await messageService.MarkMessageAsReadAsync(messageInChat.IdMessage, messageInChat.IdUser);
-
             ConsoleWrite($"Сообщение {messageInChat.IdMessage} автоматически отмечено как прочитанное для отправителя {messageInChat.IdUserNavigation?.Login}",
                 "MESSAGE", ConsoleColor.DarkGreen);
         }
@@ -2645,15 +2979,13 @@ public static class WebSocketServer
                 "ERROR", ConsoleColor.Red);
         }
 
-        // Получаем всех участников чата для правильного распределения уведомлений
+        // Получаем всех участников чата
         var chatParticipants = new List<int>();
         var chatName = "";
         try
         {
             using var scope = serviceProvider.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
-
-            // Получаем участников чата и название чата
             chatParticipants = await context.UserInChats
                 .Where(uc => uc.ChatId == messageInChat.IdChat && uc.DateRelease == null)
                 .Select(uc => uc.UserId)
@@ -2667,7 +2999,7 @@ public static class WebSocketServer
             ConsoleWrite($"Ошибка получения участников чата: {ex.Message}", "ERROR", ConsoleColor.Red);
         }
 
-        // Уведомление для всех участников чата (включая тех, кто не в чате сейчас)
+        // Уведомление для тех, кто не в чате сейчас
         var notificationObject = new
         {
             Type = ResponseMessageTypes.NEW_CHAT_MESSAGE_NOTIFICATION,
@@ -2677,36 +3009,30 @@ public static class WebSocketServer
             SenderId = messageInChat.IdUser,
             SenderName = messageInChat.IdUserNavigation?.Name,
             SenderSurname = messageInChat.IdUserNavigation?.Surname,
-            SenderAvatar = messageInChat.IdUserNavigation?.UrlAvatar,
-            MessagePreview = messageInChat.IdMessageNavigation?.Data.Length > 50
+            SenderAvatar = messageInChat.IdUserNavigation?.AvatarImageId,   // исправлено
+            MessagePreview = messageInChat.IdMessageNavigation?.Data?.Length > 50
                 ? messageInChat.IdMessageNavigation.Data.Substring(0, 50) + "..."
                 : messageInChat.IdMessageNavigation?.Data,
             Timestamp = DateTime.Now,
             UnreadCount = 1,
-            IsMentioned = false, // Можно добавить логику упоминаний
-            MessageType = "text" // Можно расширить для разных типов сообщений
+            IsMentioned = false,
+            MessageType = "text"
         };
 
         var jsonNotification = JsonSerializer.Serialize(notificationObject, JsonOptions);
         var notificationBytes = Encoding.UTF8.GetBytes(jsonNotification);
-        bool sost = true;
 
-        // Для каждого участника чата
         foreach (var participantId in chatParticipants)
         {
-            // Пропускаем отправителя
             if (participantId == messageInChat.IdUser)
                 continue;
 
-            // Ищем клиента среди подключенных
             var participantClient = ConnectedClients.Values
                 .FirstOrDefault(c => c.User?.Id == participantId && c.Socket.State == WebSocketState.Open);
-
             if (participantClient != null)
             {
                 try
                 {
-                    // Если участник находится в этом чате сейчас - отправляем полное сообщение
                     if (participantClient.CurrentChatId == messageInChat.IdChat)
                     {
                         await participantClient.Socket.SendAsync(
@@ -2714,103 +3040,31 @@ public static class WebSocketServer
                             WebSocketMessageType.Text,
                             false,
                             CancellationToken.None);
-
-                        ConsoleWrite($"Полное сообщение отправлено участнику {participantClient.Nickname} в чате {messageInChat.IdChat}",
-                            "MESSAGE", ConsoleColor.DarkGray);
-
-                        // Автоматически отмечаем сообщение как прочитанное для участника, который в чате
-                        try
-                        {
-                            using var scope = serviceProvider.CreateScope();
-                            var messageService = scope.ServiceProvider.GetRequiredService<MessageService>();
-
-                            await messageService.MarkMessageAsReadAsync(messageInChat.IdMessage, participantId);
-
-                            // Отправляем уведомление автору о прочтении (если автор онлайн)
-                            if (IsUserOnline(messageInChat.IdUser) && messageInChat.IdUser != participantId)
-                            {
-                                var readNotification = new
-                                {
-                                    Type = ResponseMessageTypes.MESSAGE_READ_CONFIRMATION,
-                                    MessageId = messageInChat.IdMessage,
-                                    ChatId = messageInChat.IdChat,
-                                    ReadByUserId = participantId,
-                                    ReadByUserName = $"{participantClient.User?.Name} {participantClient.User?.Surname}".Trim(),
-                                    ReadByUserLogin = participantClient.User?.Login,
-                                    MessageText = messageInChat.IdMessageNavigation?.Data?.Length > 50
-                                        ? messageInChat.IdMessageNavigation.Data.Substring(0, 50) + "..."
-                                        : messageInChat.IdMessageNavigation?.Data,
-                                    OriginalMessageDate = messageInChat.IdMessageNavigation?.DateAndTime,
-                                    ReadAt = DateTime.Now,
-                                    Timestamp = DateTime.Now,
-                                    IsAutoRead = false // Флаг, что прочтение автоматическое
-                                };
-                                sost = readNotification.IsAutoRead;
-
-                                // Отправляем уведомление автору
-                                if (UserConnectionMap.TryGetValue(messageInChat.IdUser, out var authorConnectionId))
-                                {
-                                    if (ConnectedClients.TryGetValue(authorConnectionId, out var authorClient) &&
-                                        authorClient.Socket.State == WebSocketState.Open)
-                                    {
-                                        await SendResponseAsync(authorClient.Socket,
-                                            JsonSerializer.Serialize(readNotification, JsonOptions));
-
-                                        ConsoleWrite($"Автору {messageInChat.IdUserNavigation?.Login} отправлено уведомление об автоматическом прочтении сообщения {messageInChat.IdMessage} пользователем {participantClient.Nickname}",
-                                            "MESSAGE", ConsoleColor.DarkCyan);
-                                    }
-                                }
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            ConsoleWrite($"Ошибка автоматической отметки сообщения как прочитанного для участника {participantId}: {ex.Message}",
-                                "ERROR", ConsoleColor.Red);
-                        }
+                        ConsoleWrite($"Полное сообщение отправлено участнику {participantClient.Nickname}", "MESSAGE", ConsoleColor.DarkGray);
                     }
-                    // Если участник состоит в чате, но не находится в нем - отправляем уведомление
                     else if (participantClient.JoinedChats.Contains(messageInChat.IdChat))
                     {
-                        // Добавляем сообщение в непрочитанные для этого пользователя
                         if (!UserUnreadMessages.ContainsKey(participantId))
-                        {
                             UserUnreadMessages[participantId] = new HashSet<int>();
-                        }
                         UserUnreadMessages[participantId].Add(messageInChat.IdMessage);
 
-                        // Отправляем уведомление
                         await participantClient.Socket.SendAsync(
                             new ArraySegment<byte>(notificationBytes),
                             WebSocketMessageType.Text,
                             true,
                             CancellationToken.None);
-
-                        ConsoleWrite($"Уведомление отправлено участнику {participantClient.Nickname} о новом сообщении в чате {messageInChat.IdChat}",
-                            "MESSAGE", ConsoleColor.DarkGray);
                     }
                 }
                 catch (Exception ex)
                 {
-                    ConsoleWrite($"Ошибка отправки сообщения/уведомления участнику {participantId}: {ex.Message}",
-                        "ERROR", ConsoleColor.Red);
-
-                    // Если ошибка отправки, возможно клиент отключился
-                    // Удаляем его из списка непрочитанных для очистки
+                    ConsoleWrite($"Ошибка отправки участнику {participantId}: {ex.Message}", "ERROR", ConsoleColor.Red);
                     UserUnreadMessages.TryRemove(participantId, out _);
                 }
             }
-            else
-            {
-                // Участник не онлайн, сохраняем сообщение как непрочитанное в БД
-                // (это уже делается при сохранении сообщения через MessageService)
-                ConsoleWrite($"Участник {participantId} не в сети, уведомление не отправлено",
-                    "MESSAGE", ConsoleColor.DarkGray);
-            }
         }
 
-        // Логируем статистику отправки
         ConsoleWrite($"Сообщение {messageInChat.IdMessage} отправлено в чат {messageInChat.IdChat}. " +
-                    $"Участников: {chatParticipants.Count}, " + $"Состояние сообщения: {Convert.ToString(sost)}, " +
+                    $"Участников: {chatParticipants.Count}, " +
                     $"Онлайн: {ConnectedClients.Values.Count(c => chatParticipants.Contains(c.User?.Id ?? -1))}, " +
                     $"В чате: {ConnectedClients.Values.Count(c => c.CurrentChatId == messageInChat.IdChat)}",
                     "STATS", ConsoleColor.Blue);
@@ -2882,16 +3136,13 @@ public static class WebSocketServer
                                     SenderId = senderId,
                                     SenderName = sender.Name,
                                     SenderSurname = sender.Surname,
-                                    SenderAvatar = sender.UrlAvatar,
-                                    // Последнее сообщение от этого отправителя
-                                    MessagePreview = latestMessage.IdMessageNavigation?.Data.Length > 50
-                                        ? latestMessage.IdMessageNavigation.Data.Substring(0, 50) + "..."
-                                        : latestMessage.IdMessageNavigation?.Data,
-                                    Timestamp = latestMessage.IdMessageNavigation?.DateAndTime ?? DateTime.Now,
+                                    SenderAvatar = sender.AvatarImageId,          // было UrlAvatar
+                                    MessagePreview = latestMessage.IdMessageNavigation?.Data?.Length > 50 ? latestMessage.IdMessageNavigation.Data.Substring(0, 50) + "..." : latestMessage.IdMessageNavigation?.Data,
+                                    Timestamp = latestMessage.DateAndTime,        // прямо из MessageUserInChat
                                     UnreadFromThisSender = senderMessages.Count,
                                     TotalUnreadInChat = unreadMessages.Count,
                                     IsOnline = IsUserOnline(senderId),
-                                    IsPriority = senderMessages.Count > 3 // Приоритетное уведомление если много сообщений
+                                    IsPriority = senderMessages.Count > 3
                                 };
 
                                 notifications.Add(notification);
@@ -3020,7 +3271,7 @@ public static class WebSocketServer
                         ChatId = chatId,
                         ChatName = chat?.Name,
                         UnreadCount = unreadCount,
-                        LastMessageTime = lastMessage?.IdMessageNavigation?.DateAndTime,
+                        LastMessageTime = lastMessage?.DateAndTime,
                         LastMessagePreview = lastMessage?.IdMessageNavigation?.Data?.Length > 30
                             ? lastMessage.IdMessageNavigation.Data.Substring(0, 30) + "..."
                             : lastMessage?.IdMessageNavigation?.Data,
@@ -3168,22 +3419,13 @@ public static class WebSocketServer
         if (socket.State == WebSocketState.Open)
         {
             var responseBytes = Encoding.UTF8.GetBytes(message);
-            await socket.SendAsync(
-                new ArraySegment<byte>(responseBytes),
-                WebSocketMessageType.Text,
-                true,
-                CancellationToken.None);
+            await socket.SendAsync(new ArraySegment<byte>(responseBytes), WebSocketMessageType.Text, true, CancellationToken.None);
         }
     }
 
     private static async Task SendErrorResponseAsync(WebSocket socket, string errorMessage)
     {
-        var errorResponse = new
-        {
-            Status = "ERROR",
-            Message = errorMessage
-        };
-
+        var errorResponse = new { Status = "ERROR", Message = errorMessage };
         await SendResponseAsync(socket, JsonSerializer.Serialize(errorResponse, JsonOptions));
     }
 
@@ -3215,7 +3457,6 @@ public static class WebSocketServer
         return $"{(int)timeSpan.TotalHours:D2}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
     }
 
-    // Статистика
     public static object GetServerStats()
     {
         var now = DateTime.Now;
@@ -3235,7 +3476,7 @@ public static class WebSocketServer
                     UserName = $"{c.User?.Name} {c.User?.Surname}".Trim() ?? c.Nickname ?? "Гость",
                     ConnectionTime = c.ConnectionTime.ToString("HH:mm:ss"),
                     LastActivity = c.LastActivityTime.ToString("HH:mm:ss"),
-                    Status = c.User?.StatusId
+                    Status = c.User?.Status   // исправлено: теперь bool
                 })
                 .ToList(),
             ServerUptime = FormatTimeSpan(uptime),
@@ -3267,9 +3508,9 @@ public static class WebSocketServer
                 c.User.Name,
                 c.User.Surname,
                 c.User.SecondSurname,
-                c.User.UrlAvatar,
+                AvatarImageId = c.User.AvatarImageId,
                 c.User.DateOfLastActivity,
-                c.User.StatusId
+                Status = c.User.Status
             } : null
         }).Cast<object>().ToList();
     }
@@ -3480,6 +3721,130 @@ public static class WebSocketServer
         }
     }
 
+    private static async Task HandleAddUserToChat(ClientInfo clientInfo, JsonDocument jsonDoc,
+    ChatService chatService, IServiceProvider serviceProvider)
+    {
+        if (clientInfo.User == null)
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Необходима авторизация");
+            return;
+        }
+
+        var root = jsonDoc.RootElement;
+        if (!root.TryGetProperty("chatId", out var chatIdElement) ||
+            !root.TryGetProperty("userId", out var userIdElement))
+        {
+            await SendErrorResponseAsync(clientInfo.Socket, "Отсутствуют параметры chatId или userId");
+            return;
+        }
+
+        var chatId = chatIdElement.GetInt32();
+        var targetUserId = userIdElement.GetInt32();
+
+        using var scope = serviceProvider.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<LocalMessangerDbContext>();
+
+        try
+        {
+            var chat = await context.Chats.FindAsync(chatId);
+            if (chat == null)
+            {
+                await SendErrorResponseAsync(clientInfo.Socket, "Чат не найден");
+                return;
+            }
+
+            // Проверяем права текущего пользователя (теперь по NameRole)
+            var currentUserInChat = await context.UserInChats
+                .FirstOrDefaultAsync(uc => uc.UserId == clientInfo.User.Id
+                                        && uc.ChatId == chatId
+                                        && uc.DateRelease == null);
+            if (currentUserInChat == null || currentUserInChat.NameRole != "Administrator")
+            {
+                await SendErrorResponseAsync(clientInfo.Socket, "Недостаточно прав");
+                return;
+            }
+
+            var existingMembership = await context.UserInChats
+                .FirstOrDefaultAsync(uc => uc.UserId == targetUserId && uc.ChatId == chatId);
+
+            if (existingMembership != null)
+            {
+                if (existingMembership.DateRelease == null)
+                {
+                    await SendErrorResponseAsync(clientInfo.Socket, "Пользователь уже состоит в чате");
+                    return;
+                }
+                else
+                {
+                    existingMembership.DateRelease = null;
+                    existingMembership.DateOfEntry = DateTime.Now;
+                    await context.SaveChangesAsync();
+                }
+            }
+            else
+            {
+                await chatService.AddUserToChatAsync(targetUserId, chatId);
+            }
+
+            var targetUser = await context.Users.FindAsync(targetUserId);
+            if (targetUser == null || !targetUser.Actived)
+            {
+                await SendErrorResponseAsync(clientInfo.Socket, "Пользователь не найден или заблокирован");
+                return;
+            }
+            var targetUserName = targetUser != null
+                ? $"{targetUser.Name} {targetUser.Surname}".Trim()
+                : "Пользователь";
+
+            var response = new
+            {
+                Type = ResponseMessageTypes.USER_ADDED_TO_CHAT,
+                ChatId = chatId,
+                UserId = targetUserId,
+                UserName = targetUserName,
+                Message = $"Пользователь {targetUserName} добавлен в чат"
+            };
+            await SendResponseAsync(clientInfo.Socket, JsonSerializer.Serialize(response, JsonOptions));
+
+            if (UserConnectionMap.TryGetValue(targetUserId, out var targetConnectionId))
+            {
+                if (ConnectedClients.TryGetValue(targetConnectionId, out var targetClient) &&
+                    targetClient.Socket.State == WebSocketState.Open)
+                {
+                    if (!targetClient.JoinedChats.Contains(chatId))
+                        targetClient.JoinedChats.Add(chatId);
+
+                    var userChats = await chatService.GetUserChatsAsync(targetUserId);
+                    await SendChatsListAsync(targetClient, userChats);
+
+                    var notification = new
+                    {
+                        Type = ResponseMessageTypes.SYSTEM_MESSAGE,
+                        ChatId = chatId,
+                        Message = $"{clientInfo.User.Name} добавил вас в чат '{chat.Name}'",
+                        Timestamp = DateTime.Now
+                    };
+                    await SendResponseAsync(targetClient.Socket, JsonSerializer.Serialize(notification, JsonOptions));
+                }
+            }
+
+            var systemMessage = new
+            {
+                Type = ResponseMessageTypes.SYSTEM_MESSAGE,
+                ChatId = chatId,
+                Message = $"{clientInfo.User.Name} добавил {targetUserName} в чат",
+                Timestamp = DateTime.Now
+            };
+            await BroadcastToChatParticipantsAsync(chatId, systemMessage, serviceProvider,
+                excludeUserIds: new[] { clientInfo.User.Id, targetUserId });
+        }
+        catch (Exception ex)
+        {
+            ConsoleWrite($"Ошибка добавления пользователя в чат: {ex.Message}", "ERROR", ConsoleColor.Red);
+            await SendErrorResponseAsync(clientInfo.Socket, "Не удалось добавить пользователя в чат");
+        }
+    }
+
     private static async Task HandleSearchUsers(ClientInfo clientInfo, JsonDocument jsonDoc, UserService userService)
     {
         if (clientInfo.User == null)
@@ -3535,8 +3900,8 @@ public static class WebSocketServer
                     r.User.Surname,
                     r.User.SecondSurname,
                     r.User.CreateDate,
-                    r.User.UrlAvatar,
-                    Status = r.User.Status?.Name,
+                    r.User.AvatarImageId,
+                    Status = r.User.Status,
                     IsOnline = IsUserOnline(r.User.Id),
                     LastSeen = r.User.DateOfLastActivity,
                     Similarity = r.Similarity
@@ -3554,7 +3919,7 @@ public static class WebSocketServer
     }
 
     private static async Task HandleGlobalSearch(ClientInfo clientInfo, JsonDocument jsonDoc,
-    UserService userService, ChatService chatService, IServiceProvider serviceProvider)
+        UserService userService, ChatService chatService, IServiceProvider serviceProvider)
     {
         if (clientInfo.User == null)
         {
@@ -3589,6 +3954,19 @@ public static class WebSocketServer
                 var similarity = CalculateTrigramSimilarity(searchTerm, chat.Name);
                 if (similarity >= threshold)
                 {
+                    // Проверяем, состоит ли пользователь в этом чате
+                    var isJoined = await context.UserInChats
+                        .AnyAsync(uc => uc.ChatId == chat.Id &&
+                                        uc.UserId == clientInfo.User.Id &&
+                                        uc.DateRelease == null);
+
+                    // 🔥 КЛЮЧЕВОЕ ИЗМЕНЕНИЕ:
+                    // Если это приватный чат (ChatTypeId == 2) и пользователь в нём НЕ состоит – пропускаем
+                    if (clientInfo.User?.RoleId != 1 && chat.ChatTypeId == 2 && !isJoined)
+                    {
+                        continue;
+                    }
+
                     searchResults.Add(new SearchResultItem
                     {
                         Type = "chat",
@@ -3604,6 +3982,10 @@ public static class WebSocketServer
             // Обрабатываем пользователей
             foreach (var user in allUsers)
             {
+                // Исключаем текущего пользователя из результатов
+                if (user.Id == clientInfo.User.Id)
+                    continue;
+
                 var similarity = Math.Max(
                     CalculateTrigramSimilarity(searchTerm, user.Login),
                     CalculateTrigramSimilarity(searchTerm, $"{user.Name} {user.Surname}")
@@ -3661,9 +4043,8 @@ public static class WebSocketServer
                         Name = result.User.Name,
                         Surname = result.User.Surname,
                         SecondSurname = result.User.SecondSurname,
-                        UrlAvatar = result.User.UrlAvatar,
-                        Status = result.User.Status?.Name,
-                        IsOnline = IsUserOnline(result.User.Id),
+                        AvatarImageId = result.User.AvatarImageId,   // было UrlAvatar
+                        IsOnline = IsUserOnline(result.User.Id),      // вместо Status
                         LastSeen = result.User.DateOfLastActivity,
                         Similarity = result.Similarity
                     });

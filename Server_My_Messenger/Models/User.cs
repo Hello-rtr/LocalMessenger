@@ -1,33 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Server_My_Messenger.Models;
-
-public partial class User
+namespace Server_My_Messenger.Models
 {
-    public int Id { get; set; }
+    public partial class User
+    {
+        public int Id { get; set; }
+        public string Login { get; set; } = null!;
+        public string Password { get; set; } = null!;
+        public string Name { get; set; } = null!;
+        public string SecondSurname { get; set; } = null!;
+        public string Surname { get; set; } = null!;
+        public int RoleId { get; set; }                          // FK к UserRoleInCompany
+        public DateOnly CreateDate { get; set; }
+        public DateTime DateOfLastActivity { get; set; }
+        public bool Status { get; set; }                         // true = online
+        public int? AvatarImageId { get; set; }                  // FK к UserFiles
+        public bool Actived { get; set; } = true; // По умолчанию активен
 
-    public string Login { get; set; } = null!;
+        // Навигационные свойства
+        public virtual UserRoleInCompany Role { get; set; } = null!;
+        public virtual UserFile? AvatarImage { get; set; }
 
-    public string Password { get; set; } = null!;
-
-    public string Name { get; set; } = null!;
-
-    public string SecondSurname { get; set; } = null!;
-
-    public string Surname { get; set; } = null!;
-
-    public DateOnly CreateDate { get; set; }
-
-    public DateTime DateOfLastActivity { get; set; }
-
-    public int StatusId { get; set; }
-
-    public string? UrlAvatar { get; set; }
-
-    public virtual ICollection<MessageUserInChat> MessageUserInChats { get; set; } = new List<MessageUserInChat>();
-
-    public virtual Statuses Status { get; set; } = null!;
-
-    public virtual ICollection<UserInChat> UserInChats { get; set; } = new List<UserInChat>();
+        public virtual ICollection<MessageUserInChat> MessageUserInChats { get; set; } = new List<MessageUserInChat>();
+        public virtual ICollection<UserInChat> UserInChats { get; set; } = new List<UserInChat>();
+    }
 }
